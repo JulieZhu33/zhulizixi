@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Karla:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=design-question" />
+    <link rel="stylesheet" href="styles.css?v=insight-cards" />
   </head>
   <body>
     <header class="site-header">
@@ -223,29 +223,62 @@
           </figure>
         </section>
 
-        <div class="process-step">
-          <h2>Insights</h2>
-          <div class="insight-row">
-            <span class="insight-tag">General shoppers behavioural statistics</span>
-            <div class="insight-cards">
-              <p class="insight-card">Shoppers choose SCO to checkout as they think SCO is faster than the cashier assisted checkout</p>
-              <p class="insight-card">Shoppers who use SCO usually have a small basket of items</p>
-              <p class="insight-card">SCO allows shoppers to control their own pace, giving them a greater sense of autonomy and control</p>
-              <p class="insight-card">Minimum checkout time spent is 6 seconds, Tesco has the most frictionless SCO experience</p>
-              <p class="insight-card">Customers may struggle to use SCO because each supermarket has a different interface</p>
-            </div>
+        <section class="process-step" aria-labelledby="insights">
+          <h2 id="insights">Insights</h2>
+          <div class="insight-cards">
+            <article class="insight-card">
+              <h3>Perceived speed</h3>
+              <dl>
+                <div>
+                  <dt>Behaviour</dt>
+                  <dd>Shoppers choose self-checkout because they expect it to be faster. They typically have a small basket.</dd>
+                </div>
+                <div>
+                  <dt>Friction</dt>
+                  <dd>At peak times, waits feel long and queuing behind a large basket can feel unfair. Choosing the same loyalty, bag and payment options each time adds to the wait.</dd>
+                </div>
+                <div>
+                  <dt>Design opportunity</dt>
+                  <dd>Streamline checkout by removing avoidable steps.</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="insight-card">
+              <h3>Autonomy</h3>
+              <dl>
+                <div>
+                  <dt>Behaviour</dt>
+                  <dd>Self-checkout lets shoppers work at their own pace, giving them a sense of autonomy.</dd>
+                </div>
+                <div>
+                  <dt>Friction</dt>
+                  <dd>Age checks and weight alerts interrupt checkout while shoppers wait for staff. Some shoppers feel they’re under surveillance.</dd>
+                </div>
+                <div>
+                  <dt>Design opportunity</dt>
+                  <dd>Give loyalty programme members benefits that help them stay in control of checkout and encourage them to return.</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="insight-card">
+              <h3>Easy to use</h3>
+              <dl>
+                <div>
+                  <dt>Behaviour</dt>
+                  <dd>Different supermarket interfaces can make the same checkout task harder to navigate.</dd>
+                </div>
+                <div>
+                  <dt>Friction</dt>
+                  <dd>Shoppers may take longer to check out when they use an unfamiliar supermarket’s self-checkout system.</dd>
+                </div>
+                <div>
+                  <dt>Design opportunity</dt>
+                  <dd>Use clear, familiar language to help shoppers recover from errors without feeling blamed.</dd>
+                </div>
+              </dl>
+            </article>
           </div>
-          <div class="insight-row">
-            <span class="insight-tag">Frictions</span>
-            <div class="insight-cards">
-              <p class="insight-card">Subjective feeling of long waiting time at peak hours such as lunch time and after work</p>
-              <p class="insight-card">Feeling unfair when having to queue behind shoppers with a large basket</p>
-              <p class="insight-card">Frequent staff interventions still required (i.e. verifying age, weight alert)</p>
-              <p class="insight-card">Shoppers feel under surveillance</p>
-              <p class="insight-card">Scanning loyalty cards, selecting numbers of bag and a payment method can add extra few seconds to the checkout</p>
-            </div>
-          </div>
-        </div>
+        </section>
 
         <div class="process-step">
           <h2>Ideation</h2>

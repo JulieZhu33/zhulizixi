@@ -192,11 +192,50 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 }
 
 .case-image--process { display: block; width: min(100%, 56rem); height: min(40vw, 39rem); margin: 2rem auto 0; }
-.insight-row { display: grid; grid-template-columns: minmax(9.5rem, 15.5rem) 1fr; gap: 2.25rem; align-items: center; }
-.insight-row + .insight-row { margin-top: 1.75rem; }
-.insight-tag { position: relative; padding: 1.4rem 1.5rem; background: #fade01; border-radius: 1.25rem; font: 500 1.05rem/1.25 Montserrat, sans-serif; letter-spacing: .02em; }
-.insight-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; }
-.insight-cards .insight-card { margin: 0; padding: 1.3rem 1.1rem; min-height: 10rem; background: #fff; border-radius: 1rem; font: 400 .95rem/1.35 Karla, sans-serif; }
+/* MyCheckout insights. Shared rows keep the three findings aligned as text wraps. */
+.insight-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1rem, 1.25vw, 1.5rem);
+  row-gap: 1rem;
+}
+.insight-card {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  align-content: start;
+  padding: clamp(1.75rem, 2.15vw, 2.5625rem) clamp(1.25rem, 1.56vw, 1.875rem) 2rem;
+  border-radius: 1.5625rem;
+  background: #f8f8f6;
+  color: #000;
+  font: 400 clamp(1rem, 1.05vw, 1.25rem)/1.3 Karla, sans-serif;
+}
+.insight-card h3 {
+  margin: 0 0 .5625rem;
+  font: 500 1.25rem/1.75 Karla, sans-serif;
+  text-transform: uppercase;
+}
+.insight-card dl {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  margin: 0;
+  row-gap: 1rem;
+}
+.insight-card dt {
+  margin-bottom: .375rem;
+  color: #333;
+  font: 700 .75rem/1.4167 Karla, sans-serif;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.insight-card dd { margin: 0; }
+@media (max-width: 60rem) {
+  .insight-cards { grid-template-columns: 1fr; }
+  .insight-card { display: block; grid-row: auto; padding: 1.5rem; }
+  .insight-card h3 { margin-bottom: 1.25rem; }
+  .insight-card dl { grid-row: auto; grid-template-rows: auto; }
+}
 .testing-grid { display: grid; grid-template-columns: 15.5rem 30.25rem minmax(0, 1fr); gap: 1.625rem; width: 100%; max-width: none; margin: 0; align-items: start; }
 .testing-copy { max-width: none; }
 .testing-copy p { margin: 0; }
@@ -217,9 +256,6 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   .testing-grid { grid-template-columns: 1fr; gap: 1.75rem; }
   .case-image--testing { height: 18rem; }
   .case-image--process { height: 22rem; }
-  .insight-row { grid-template-columns: 1fr; gap: 1rem; }
-  .insight-cards { grid-template-columns: 1fr; }
-  .insight-cards .insight-card { min-height: auto; }
   .testing-results { margin-top: 3.5rem; }
   .test-results { grid-template-columns: 1fr; gap: 1.25rem; }
   .result-card { min-height: auto; padding: 2.25rem 2rem; }
