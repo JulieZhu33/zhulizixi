@@ -15,7 +15,7 @@ const IMAGE_PLACEHOLDERS = {
   brand: "",
   solution: "",
   // Second Solution image (844 × 428). Paste a direct image URL below. Hidden when empty.
-  "solution-detail": "",
+  "solution-detail": "https://github.com/JulieZhu33/zhulizixi/blob/main/MyCheckout_Solution_User%20flow.png?raw=true",
   // mycheckout.html — touchpoints section
   "loyalty-app": "",
   "activation-1": "",
