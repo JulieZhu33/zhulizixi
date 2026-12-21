@@ -431,7 +431,7 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   text-transform: uppercase;
   text-wrap: balance;
 }
-.mycheckout h1,
+.mycheckout .case-hero h1,
 .mycheckout .case-label {
   font-weight: 700;
 }
