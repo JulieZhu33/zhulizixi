@@ -59,10 +59,49 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .brief-solution-image { height: min(58vw, 70.6rem); margin-top: 2.25rem; }
 .brief-solution-label { margin: 3.5rem 0 2.5rem; }
 .co-benefits-label { margin-bottom: 4rem; }
-.co-benefit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6.9rem; }
-.co-benefit-card { position: relative; min-height: 20rem; padding: 4.75rem 5rem 2.5rem; background: #fade01; }
-.co-benefit-card .case-label { margin-bottom: 1.25rem; }.co-benefit-card ul { margin: 0; padding-left: 1.25rem; }.co-benefit-card li { margin-bottom: .55rem; font: 400 1.1rem/1.25 Karla, sans-serif; }
-@media (max-width: 700px) { .case-brief-refined { padding-top: 2.5rem; }.brief-heading-row, .co-benefit-grid { grid-template-columns: 1fr; gap: 2rem; }.brief-brand-images { min-height: auto; padding: 2rem 0; }.brief-body { margin-top: 4.5rem; }.brief-solution-label { margin: 0 0 7rem; }.co-benefits-label { margin-bottom: 2rem; }.co-benefit-card { min-height: auto; padding: 4.5rem 2rem 2rem; } }
+.co-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.2vw, 2.75rem);
+}
+.co-benefit-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 14.375rem;
+  padding: 1.1875rem 6.86%;
+  border-radius: 2.375rem;
+  background: #f8f8f6;
+  color: #333;
+  font: 400 .75rem/1.5 Karla, sans-serif;
+}
+.co-benefit-card:first-child { padding-inline: 7.66%; }
+.co-benefit-card h3 {
+  margin: 0 0 .75rem;
+  font: 700 .75rem/1.5 Karla, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.co-benefit-card p {
+  margin: 0 0 .75rem;
+  font: 700 clamp(1.5rem, 1.87vw, 2.375rem)/1.02 Karla, sans-serif;
+  letter-spacing: -.026em;
+}
+.co-benefit-card p span { display: block; }
+.co-benefit-card:last-child p { margin-bottom: 1.45rem; }
+.co-benefit-card ul { margin: 0; padding: 0; list-style: none; }
+@media (max-width: 64rem) {
+  .co-benefit-grid { grid-template-columns: 1fr; }
+  .co-benefit-card p { font-size: clamp(1.5rem, 3.7vw, 2.375rem); }
+}
+@media (max-width: 44rem) {
+  .co-benefit-grid { gap: 1rem; }
+  .co-benefit-card, .co-benefit-card:first-child { min-height: auto; padding: 1.75rem 1.5rem; border-radius: 1.5rem; font-size: .875rem; }
+  .co-benefit-card p, .co-benefit-card:last-child p { margin-bottom: 1.125rem; line-height: 1.08; }
+  .co-benefit-card p span { display: inline; }
+  .co-benefit-card li + li { margin-top: .35rem; }
+}
+@media (max-width: 700px) { .case-brief-refined { padding-top: 2.5rem; }.brief-heading-row { grid-template-columns: 1fr; gap: 2rem; }.brief-brand-images { min-height: auto; padding: 2rem 0; }.brief-body { margin-top: 4.5rem; }.brief-solution-label { margin: 0 0 7rem; }.co-benefits-label { margin-bottom: 2rem; } }
 
 /* MyCheckout touchpoints composition, based on the Figma case-study frame. */
 .case-touchpoints { padding-top: 5.1rem; }
