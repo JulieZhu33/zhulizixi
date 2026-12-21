@@ -88,10 +88,8 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .process-step:last-of-type { padding-bottom: 2.5rem; }
 /* MyCheckout – Process / Research */
 .checkout-research { --panel: #f8f8f6; --accent: #f4db00; }
-.checkout-research h3 { margin: 0 0 1.5rem; color: #101010; font: 500 clamp(1.3rem, 1.65vw, 2rem)/1.2 Karla, sans-serif; text-transform: uppercase; }
-.checkout-research .research-lead { margin: 0 0 2rem; padding-left: 1.8rem; background: url("assets/mycheckout/rule.svg") left center / 3px 100% no-repeat; font-size: clamp(1.05rem, 1.1vw, 1.25rem); }
 .checkout-research cite { display: block; font-style: normal; }
-.research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.18fr); gap: clamp(1rem, 1.5vw, 1.875rem); }
+.research-grid { margin-bottom: 2.75rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.18fr); gap: clamp(1rem, 1.5vw, 1.875rem); }
 .research-stats { display: grid; grid-template-rows: auto auto; gap: 1.25rem; }
 .research-stat, .research-chart { background: var(--panel); border-radius: 1.55rem; }
 .research-stat { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.05rem clamp(1rem, 1.65vw, 2.25rem); }
@@ -124,13 +122,12 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .preference-chart li::before, .preference-chart b { grid-area: 1 / 2; }
 .preference-chart li::before { content: ""; width: 100%; aspect-ratio: 320 / 19.1; background: url("assets/mycheckout/preferences.svg") left calc(var(--row) * 100% / 9) / 130.94% auto no-repeat; }
 .preference-chart b { position: relative; width: max-content; left: calc(var(--value) * 100% / 42 + .36rem); color: #5c5b56; font-size: .75rem; }
-.checkout-research .benefits-heading { margin: 2.75rem 0 1.75rem; font-size: clamp(1.05rem, 1.15vw, 1.25rem); }
 .research-benefits { margin: 0; padding: 0; display: grid; gap: 1.125rem; list-style: none; }
 .research-benefits li { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 1rem; padding: 1.25rem 8%; min-height: clamp(5rem, 5.2vw, 6.25rem); background: var(--accent); border-radius: 1.55rem; font-size: clamp(1.05rem, 1.1vw, 1.25rem); }
 .research-benefits span + span { display: flex; gap: .55rem; }
 .research-benefits span + span::before { content: "→"; }
 .retailer-research { margin: clamp(3rem, 5vw, 5rem) 0 0; }
-.retailer-research figcaption { margin: 0 0 1.5rem; font: 500 1.05rem/1.3 Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+.research-subheading { margin: 0 0 1.5rem; font: 500 1.05rem/1.3 Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
 .retailer-research img { width: min(100%, 79.875rem); height: auto; margin-inline: auto; }
 
 @media (max-width: 96rem) {
@@ -160,7 +157,6 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   .preference-chart li::before, .preference-chart b { grid-area: 2 / 1; }
   .research-stat { gap: .75rem; }
   .research-stat p { font-size: .96rem; }
-  .checkout-research .research-lead { padding-left: 1rem; }
 }
 
 .case-image--process { display: block; width: min(100%, 56rem); height: min(40vw, 39rem); margin: 2rem auto 0; }
