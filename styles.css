@@ -36,29 +36,61 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 @media (max-width: 700px) { .case-section { padding: 4.5rem 1.25rem; }.case-hero, .solution-grid, .touchpoint-grid, .benefit-grid { grid-template-columns: 1fr; gap: 1.25rem; }.case-hero { min-height: auto; }.case-tagline { font-size: 1.45rem; }.case-question { padding: 1.5rem; }.case-image--hero { height: 24rem; }.case-image--wide { height: 30rem; }.solution-grid article { padding: 2rem 1.5rem; min-height: auto; }.benefit-grid div { min-height: 12rem; padding: 2rem; }.case-image--touchpoint, .case-image--process { height: 22rem; }.case-image--tile { width: 100%; height: 14rem; }.case-image--tile + .case-image--tile { margin-left: 0; }.image-row--three { grid-template-columns: 1fr; }.case-image--feedback { height: 18rem; } }
 
 /* MyCheckout brief-to-co-benefits composition, based on the Figma case-study frame. */
-.case-brief-refined { padding-top: 1.5rem; }
-.brief-heading-row { display: grid; grid-template-columns: 1fr; gap: 2rem; }
-.brief-heading-row .case-label { margin: 0 0 2rem; }
+/* Each major boundary gets one gap, including Feedback to Process. */
+.mycheckout {
+  --section-gap: clamp(3rem, 6vw, 4.5rem);
+  --content-gap: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding-bottom: var(--content-gap);
+}
+.mycheckout > .case-section { padding-block: 0; }
+.mycheckout > .case-hero { min-height: auto; padding-top: var(--content-gap); }
+.brief-heading-row { display: grid; gap: var(--content-gap); }
+.brief-heading-row .case-label { margin: 0; }
 .case-stat { margin: 0; max-width: none; font: 400 1.2rem/1.5 Karla, sans-serif; }
 .case-stat p { margin: 0 0 1rem; }
 .case-stat cite { display: block; text-align: right; font-style: normal; font-size: .9rem; }
-.brief-brand-images { display: flex; align-items: center; gap: 1.85rem; min-height: 12rem; padding: 3.2rem 0 2.7rem; }
+.brief-brand-images { display: flex; align-items: center; gap: 1.85rem; margin-block: var(--content-gap); }
 .case-image--brand { width: 5.6rem; height: 4.95rem; }.case-image--brand-wide { width: 9.25rem; }
 /* Use the supplied lettering at full size and let the question reflow on narrow screens. */
-.brief-question { max-width: 91rem; margin: 0; padding-block: 2rem; color: #333; font: 600 clamp(1.65rem, 4.5vw, 2rem)/1.12 Karla, sans-serif; text-wrap: balance; }
+.brief-question { max-width: 91rem; margin: 0; color: #333; font: 600 clamp(1.65rem, 4.5vw, 2rem)/1.12 Karla, sans-serif; text-wrap: balance; }
 .brief-question strong { color: #f4db00; font-weight: inherit; }
 .brief-question img { display: none; }
 @media (min-width: 48rem) and (forced-colors: none) {
   .brief-question img { display: block; width: 100%; height: auto; }
   .brief-question span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-@media (max-width: 700px) {
-  .brief-question { padding: 1.25rem 0 3.5rem; }
-}
 .brief-body { max-width: none; width: 100%; margin: 0; }
-.brief-solution-image { height: min(58vw, 70.6rem); margin-top: 2.25rem; }
-.brief-solution-label { margin: 3.5rem 0 2.5rem; }
-.co-benefits-label { margin-bottom: 4rem; }
+.brief-solution-image { height: auto; margin-top: var(--content-gap); }
+.brief-solution-label, .co-benefits-label { margin: var(--section-gap) 0 var(--content-gap); }
+
+/* Preview the empty slot at #solution-detail without reserving blank space on the page. */
+.solution-detail {
+  display: none;
+  position: relative;
+  width: min(100%, 844px);
+  aspect-ratio: 844 / 428;
+  margin: var(--content-gap) auto 0;
+  scroll-margin-top: 12vh;
+}
+.solution-detail:target, .solution-detail:has(img[src]) { display: block; }
+.solution-detail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.solution-detail img:not([src]) { display: none; }
+.solution-detail:target:not(:has(img[src]))::before {
+  content: "844 × 428";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px dashed #99978e;
+  border-radius: 1.5rem;
+  background: #f8f8f6;
+  color: #68665f;
+  letter-spacing: .08em;
+}
+
 .co-benefit-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -101,32 +133,33 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   .co-benefit-card p span { display: inline; }
   .co-benefit-card li + li { margin-top: .35rem; }
 }
-@media (max-width: 700px) { .case-brief-refined { padding-top: 2.5rem; }.brief-heading-row { grid-template-columns: 1fr; gap: 2rem; }.brief-brand-images { min-height: auto; padding: 2rem 0; }.brief-body { margin-top: 4.5rem; }.brief-solution-label { margin: 0 0 7rem; }.co-benefits-label { margin-bottom: 2rem; } }
 
 /* MyCheckout touchpoints composition, based on the Figma case-study frame. */
-.case-touchpoints { padding-top: 5.1rem; }
-.case-touchpoints > .case-label { margin-bottom: 5.25rem; }
+.case-touchpoints > .case-label, .mycheckout .case-process > .case-label { margin-bottom: var(--content-gap); }
 .case-touchpoints .touchpoint h2 { margin-bottom: 1.6rem; font-size: 1.5rem; }
 .case-touchpoints .touchpoint p { max-width: none; width: 100%; font-size: 1.25rem; line-height: 1.35; }
-.case-touchpoints .touchpoint--loyalty { margin-bottom: 6.8rem; }
-.case-touchpoints .case-image--touchpoint { width: min(100%, 52.125rem); height: min(38.5vw, 38.5rem); margin-top: 3.5rem; }
-.case-touchpoints .touchpoint-grid { gap: 6.9rem; }
+.case-touchpoints .touchpoint--loyalty { margin-bottom: var(--section-gap); }
+.case-touchpoints .case-image--touchpoint { width: min(100%, 52.125rem); height: min(38.5vw, 38.5rem); margin-top: var(--content-gap); }
+.case-touchpoints .touchpoint-grid { gap: var(--section-gap); }
 .case-touchpoints .touchpoint-grid .touchpoint { margin: 0; }
-.touchpoint-image-row { display: grid; grid-template-columns: repeat(2, minmax(0, 19.375rem)); gap: 3rem; width: min(100%, 41.75rem); margin-top: 3.5rem; }
+.touchpoint-image-row { display: grid; grid-template-columns: repeat(2, minmax(0, 19.375rem)); gap: 3rem; width: min(100%, 41.75rem); margin-top: var(--content-gap); }
 .case-touchpoints .case-image--tile { width: 100%; height: 14.3125rem; margin: 0; }
 .case-touchpoints .case-image--tile + .case-image--tile { margin-left: 0; }
-@media (max-width: 700px) { .case-touchpoints { padding-top: 4.5rem; }.case-touchpoints > .case-label { margin-bottom: 3rem; }.case-touchpoints .touchpoint p { font-size: 1.1rem; }.case-touchpoints .touchpoint--loyalty { margin-bottom: 4.5rem; }.case-touchpoints .touchpoint-grid { gap: 4rem; }.touchpoint-image-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }.case-touchpoints .case-image--tile { height: 10rem; } }
+@media (max-width: 700px) {
+  .case-touchpoints .touchpoint p { font-size: 1.1rem; }
+  .touchpoint-image-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .case-touchpoints .case-image--tile { height: 10rem; }
+}
 
 /* MyCheckout retailer-feedback + process composition, based on the Figma case-study frame. */
 
 /* Retailer specialist feedback */
-.case-feedback { padding-top: 5.1rem; }
 .case-feedback > .case-label { margin-bottom: 0; }
-.feedback-rule { display: block; width: 5.5rem; height: 2px; background: #fade01; margin: 1.5rem 0 3.4rem; }
+.feedback-rule { display: block; width: 5.5rem; height: 2px; background: #fade01; margin: calc(var(--content-gap) / 2 - 1px) 0; }
 .feedback-quote { position: relative; width: 100%; max-width: none; margin: 0; font: 400 1.2rem/1.5 Karla, sans-serif; }
 .feedback-quote::before { content: "“"; position: absolute; left: -1.7rem; top: -0.35rem; color: #fade01; font: 700 2.6rem/1 Montserrat, sans-serif; }
 .feedback-quote + .feedback-quote { margin-top: 2rem; }
-.feedback-quote + .image-row { margin-top: 3.6rem; }
+.feedback-quote + .image-row { margin-top: var(--content-gap); }
 .case-image--feedback { width: 100%; height: 25.4rem; }
 
 /* Process */
@@ -134,6 +167,10 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .process-step { padding: 2.5rem 0 4rem; }
 .process-step h2 { margin: 0 0 2.2rem; font-size: 1.5rem; }
 .process-step:last-of-type { padding-bottom: 2.5rem; }
+.mycheckout .process-step { display: flow-root; padding: 0; }
+.mycheckout .process-step + .process-step { margin-top: var(--section-gap); }
+.mycheckout .process-step > h2 { margin-bottom: var(--content-gap); }
+.mycheckout .case-image--process { margin-top: 0; }
 /* MyCheckout – Process / Research */
 .checkout-research { --panel: #f8f8f6; --accent: #f4db00; }
 .checkout-research cite { display: block; font-style: normal; }
@@ -280,7 +317,7 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .testing-copy p { margin: 0; }
 .testing-copy p + p { margin-top: 1.25rem; }
 .case-image--testing { display: block; width: 100%; height: 22rem; }
-.testing-results { margin-top: 4.75rem; }
+.testing-results { margin-top: var(--section-gap); }
 .testing-results h2 { margin: 0 0 2.3125rem; color: #000; font: 700 1.25rem/1.2 Karla, sans-serif; }
 .test-results {
   display: grid;
@@ -319,7 +356,6 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .result-card p { margin: 0; max-width: 14.5rem; font: 400 clamp(1rem, 2.17vw, 1.25rem)/1.3 Karla, sans-serif; }
 .result-card:first-child p { max-width: 14.9375rem; }
 @media (max-width: 44rem) {
-  .testing-results { margin-top: 3.5rem; }
   .testing-results h2 { margin-bottom: 1rem; }
   .test-results { grid-template-columns: 1fr; gap: 1.25rem; }
   .result-card { min-height: 16rem; padding: 3.75rem 1.25rem 1.75rem; }
@@ -328,7 +364,6 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 }
 
 @media (max-width: 700px) {
-  .case-feedback { padding-top: 4.5rem; }
   .feedback-quote { font-size: 1.1rem; padding-left: 1.6rem; }
   .feedback-quote::before { left: 0; }
   .process-step { padding: 2rem 0 3rem; }
@@ -369,6 +404,19 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .case-hero__copy .case-kicker { margin-top: auto; }
 .case-hero .case-image--hero { position: relative; z-index: 0; width: calc(100% + 4rem); }
 @media (max-width: 700px) { .case-hero__copy { display: block; align-self: auto; }.case-hero__copy h1 { position: static; margin: 0; white-space: normal; }.case-hero__copy .case-kicker { margin-top: 0; }.case-hero .case-image--hero { width: 100%; } }
+
+/* Keep the title and testing photographs inside the MyCheckout content width. */
+@media (min-width: 701px) and (max-width: 74rem) {
+  .mycheckout .case-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem; }
+  .mycheckout .case-hero__copy h1 { font-size: 6.5vw; }
+  .mycheckout .case-image--hero { width: 100%; height: auto; }
+  .mycheckout .testing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mycheckout .testing-copy { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .mycheckout .case-hero__copy h1 { font-size: min(13vw, 3.75rem); }
+  .mycheckout .case-label { font-size: min(8.6vw, 2.5rem); }
+}
 
 /* HEAD Padel — Targeting Audience and Research Methods */
 .head-audience, .head-research { padding-top: 5.1rem; }
