@@ -25,7 +25,6 @@ const IMAGE_PLACEHOLDERS = {
   "feedback-2": "",
   "feedback-3": "",
   // mycheckout.html — process section
-  "research-1": "",
   "research-2": "",
   ideation: "",
   "testing-1": "",
@@ -56,7 +55,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (!prefersReducedMotion) {
-  const revealTargets = document.querySelectorAll('main > section, .site-footer');
+  const revealTargets = document.querySelectorAll('main > section:not(.case-process), .site-footer');
 
   revealTargets.forEach((target) => {
     target.dataset.reveal = '';

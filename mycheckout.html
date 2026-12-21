@@ -7,7 +7,7 @@
     <title>MyCheckout — Lizixi Zhu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Karla:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -103,21 +103,94 @@
       <section class="case-section case-process">
         <p class="case-label">PROCESS</p>
 
-        <div class="process-step">
-          <h2>Research</h2>
-          <div class="research-row">
-            <div class="research-item">
-              <p class="research-item__title">What do consumers like about self-checkout?</p>
-              <!-- Research image 1: script.js → IMAGE_PLACEHOLDERS["research-1"]. -->
-              <img class="case-image case-image--research" data-image="research-1" src="https://github.com/JulieZhu33/zhulizixi/blob/main/MyCheckout_Research01.png?raw=true" alt="" />
+        <section class="process-step checkout-research" aria-labelledby="research">
+          <h2 id="research">Research</h2>
+          <h3>The problem</h3>
+          <p class="research-lead">Self-checkout (SCO) systems account for 23% of retailers’ total unknown store losses.
+            <cite>– ECR Retail Loss, 2022</cite>
+          </p>
+
+          <div class="research-grid">
+            <div class="research-stats">
+              <div class="research-stat">
+                <strong class="loss-gauge" aria-hidden="true">43%</strong>
+                <p>Malicious behaviour is believed to account for 43% of losses at fixed self-checkouts.
+                  <cite>– ECR Retail Loss, 2022</cite>
+                </p>
+              </div>
+              <div class="research-stat">
+                <p>The average checkout queue time at Tesco was 1 minute 55 seconds.
+                  <cite>– The Mirror, 2017</cite>
+                </p>
+                <span class="queue-clock" aria-hidden="true">
+                  <span><b>1</b> minute</span>
+                  <span><b>55</b> seconds</span>
+                </span>
+              </div>
             </div>
-            <div class="research-item">
-              <p class="research-item__title">Field research at retailers</p>
-              <!-- Research image 2: script.js → IMAGE_PLACEHOLDERS["research-2"]. -->
-              <img class="case-image case-image--research" data-image="research-2" src="https://github.com/JulieZhu33/zhulizixi/blob/main/MyCheckout_Research02.png?raw=true" alt="" />
-            </div>
+
+            <figure class="research-chart">
+              <figcaption>Usage and non-usage rates of self-checkout in supermarkets worldwide in 2014, by age</figcaption>
+              <div class="usage-chart">
+                <div class="usage-key" aria-hidden="true">
+                  <span><img src="assets/mycheckout/user.svg" alt="" /> User</span>
+                  <span><img src="assets/mycheckout/non-user.svg" alt="" /> Non-user</span>
+                </div>
+                <div class="usage-plot">
+                  <img src="assets/mycheckout/usage.svg" alt="" />
+                  <div class="age-group" style="--users: 94">
+                    <span>18–34</span>
+                    <b aria-label="Users 94%">94%</b>
+                    <b aria-label="Non-users 6%">6%</b>
+                  </div>
+                  <div class="age-group" style="--users: 91">
+                    <span>35–54</span>
+                    <b aria-label="Users 91%">91%</b>
+                    <b aria-label="Non-users 9%">9%</b>
+                  </div>
+                  <div class="age-group" style="--users: 87">
+                    <span>55–64</span>
+                    <b aria-label="Users 87%">87%</b>
+                    <b aria-label="Non-users 13%">13%</b>
+                  </div>
+                  <div class="age-group" style="--users: 73">
+                    <span>&gt; 65</span>
+                    <b aria-label="Users 73%">73%</b>
+                    <b aria-label="Non-users 27%">27%</b>
+                  </div>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="research-chart">
+              <figcaption>What do consumers like about self-checkout?</figcaption>
+              <ol class="preference-chart">
+                <li style="--row: 0; --value: 42"><span>I like the convenience of it</span><b>42%</b></li>
+                <li style="--row: 1; --value: 40"><span>It’s simple to use</span><b>40%</b></li>
+                <li style="--row: 2; --value: 39"><span>It’s faster than the cashier-assisted line</span><b>39%</b></li>
+                <li style="--row: 3; --value: 33"><span>An attendant is available to help if I need it</span><b>33%</b></li>
+                <li style="--row: 4; --value: 23"><span>I like using technology</span><b>23%</b></li>
+                <li style="--row: 5; --value: 21"><span>I can have privacy around my purchases</span><b>21%</b></li>
+                <li style="--row: 6; --value: 20"><span>I feel more in control of my purchases</span><b>20%</b></li>
+                <li style="--row: 7; --value: 13"><span>I don’t have to talk to cashiers</span><b>13%</b></li>
+                <li style="--row: 8; --value: 13"><span>Nothing</span><b>13%</b></li>
+                <li style="--row: 9; --value: 2"><span>Something else</span><b>2%</b></li>
+              </ol>
+            </figure>
           </div>
-        </div>
+
+          <h3 class="benefits-heading">Mutual benefits of self-checkout (SCO)</h3>
+          <ul class="research-benefits">
+            <li><span>Increased checkout efficiency</span><span>Customers feel they check out faster</span></li>
+            <li><span>Reduced workload for staff</span><span>Customers have more privacy and autonomy</span></li>
+            <li><span>Higher overall customer satisfaction</span><span>Customers enjoy the checkout experience more</span></li>
+          </ul>
+
+          <figure class="retailer-research">
+            <figcaption>Field research at retailers</figcaption>
+            <img class="case-image" data-image="research-2" src="MyCheckout_Research02.png" width="1278" height="692" loading="lazy" alt="In-store photos of self-checkout screens, shoppers scanning items and staff assisting at the tills." />
+          </figure>
+        </section>
 
         <div class="process-step">
           <h2>Insights</h2>
