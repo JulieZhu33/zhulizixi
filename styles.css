@@ -141,7 +141,14 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .case-touchpoints .touchpoint--loyalty { margin-bottom: var(--section-gap); }
 .case-touchpoints .case-image--touchpoint { width: min(100%, 52.125rem); height: min(38.5vw, 38.5rem); margin-top: var(--content-gap); }
 .case-touchpoints .touchpoint-grid { gap: var(--section-gap); }
-.case-touchpoints .touchpoint-grid .touchpoint { margin: 0; }
+/* Let the descriptions absorb any difference in wrapped text height. */
+.case-touchpoints .touchpoint-grid .touchpoint {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+.case-touchpoints .touchpoint-grid p { margin: 0; }
 .touchpoint-image-row { display: grid; grid-template-columns: repeat(2, minmax(0, 19.375rem)); gap: 3rem; width: min(100%, 41.75rem); margin-top: var(--content-gap); }
 .case-touchpoints .case-image--tile { width: 100%; height: 14.3125rem; margin: 0; }
 .case-touchpoints .case-image--tile + .case-image--tile { margin-left: 0; }
