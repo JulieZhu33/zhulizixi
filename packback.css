@@ -122,7 +122,8 @@
 .problem-layout,
 .packback-brief,
 .packback-stakeholders,
-.packback-solution {
+.packback-solution,
+.packback-process {
   max-width: 1200px;
   width: calc(100% - 2 * max(5.7vw, 1.25rem));
   margin-inline: auto;
@@ -162,7 +163,8 @@
 .problem-copy { --packback-title: #f2f1ee; max-width: 27em; }
 .problem-copy,
 .packback-stakeholders p,
-.packback-solution { font-size: clamp(1.0625rem, 1.37vw, 1.25rem); line-height: 1.4; }
+.packback-solution,
+.packback-process { font-size: clamp(1.0625rem, 1.37vw, 1.25rem); line-height: 1.4; }
 .packback-section-title {
   color: var(--packback-title);
   text-wrap: balance;
@@ -276,7 +278,8 @@
 
 .packback-brief h2,
 .packback-stakeholders h2,
-.packback-solution h2 {
+.packback-solution h2,
+.packback-process h2 {
   margin: 0 0 var(--content-space);
 }
 
@@ -293,7 +296,8 @@
 
 /* PackBack — Stakeholders Motivation Analysis */
 .packback-stakeholders,
-.packback-solution {
+.packback-solution,
+.packback-process {
   padding-bottom: var(--section-space);
 }
 
@@ -407,6 +411,11 @@
   width: 79%;
 }
 .solution-dashboard { aspect-ratio: 817 / 591; align-self: end; }
+.solution-overview {
+  aspect-ratio: 1920 / 1123;
+  margin-top: var(--stage-space);
+  scroll-margin-top: var(--content-space);
+}
 
 @media (max-width: 76rem) {
   .solution-return { grid-template-columns: 1fr; }
@@ -424,4 +433,40 @@
   .solution-reminder { grid-template-columns: 1fr; }
   .solution-reminder .solution-frame { max-width: 19.4375rem; }
   .solution-station ul { --leader: 1.35rem; font-size: .9375rem; gap: 1em; }
+}
+
+/* PackBack - Process */
+.packback-process {
+  color: #53605A;
+  scroll-margin-top: var(--content-space);
+}
+
+.packback-market-research h3 {
+  margin: 0 0 var(--content-space);
+  color: var(--packback-title);
+  font: 500 clamp(1.25rem, 1.7vw, 1.5rem)/1.3 var(--packback-heading);
+}
+
+.packback-market-research p { margin: 0; }
+
+.market-research-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.875rem, 2.6vw, 2.25rem);
+  margin-top: var(--content-space);
+}
+
+.market-research-frame {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 755 / 625;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.market-research-frame img { position: absolute; inset: 0; }
+
+.packback div.market-research-frame:has(> img[data-image]:not([src])) {
+  background: #c4c4c4;
+  outline: none;
 }

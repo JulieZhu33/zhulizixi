@@ -25,6 +25,11 @@ const IMAGE_PLACEHOLDERS = {
   "packback-wallet": "", // 297 × 601
   "packback-impact": "", // 297 × 601
   "packback-dashboard": "", // 817 × 591
+  "packback-solution-overview": "", // 1920 × 1123
+
+  // PackBack Process — Market Research, 755 × 625.
+  "packback-market-research-1": "",
+  "packback-market-research-2": "",
 
   // mycheckout.html — case-study hero (the white frame at the top)
   hero: "",
