@@ -57,11 +57,17 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (!prefersReducedMotion) {
-  const revealTargets = document.querySelectorAll('main > section:not(.case-process), .site-footer');
-
-  revealTargets.forEach((target) => {
-    target.dataset.reveal = '';
-  });
+  const checkout = document.querySelector('.mycheckout');
+  const revealTargets = checkout
+    ? document.querySelectorAll(`
+        .case-hero, .case-brief-refined > :not(.co-benefit-grid), .co-benefit-card,
+        .case-touchpoints > .case-label, .touchpoint,
+        .case-feedback > *, .case-process > .case-label,
+        .process-step > :not(.research-grid, .insight-cards, .testing-grid, .testing-results),
+        .research-grid > *, .insight-card, .testing-grid > *,
+        .testing-results > h2, .result-card, .site-footer
+      `)
+    : document.querySelectorAll('main > section:not(.case-process), .site-footer');
 
   const showTarget = (target) => {
     target.classList.add('is-revealed');
@@ -77,10 +83,14 @@ if (!prefersReducedMotion) {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -5% 0px' }
+      { threshold: checkout ? 0 : 0.12, rootMargin: '0px 0px -5% 0px' }
     );
 
-    revealTargets.forEach((target) => revealObserver.observe(target));
+    revealTargets.forEach((target) => {
+      const fade = checkout && !target.matches('.case-feedback > .image-row');
+      target.setAttribute(fade ? 'data-fade' : 'data-reveal', '');
+      revealObserver.observe(target);
+    });
   } else {
     revealTargets.forEach(showTarget);
   }
