@@ -512,36 +512,49 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
     transform: translateY(0);
   }
 
-  .site-header {
+  /* MyCheckout uses opacity alone except for the feedback image row. */
+  .checkout-page [data-fade] {
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+  }
+
+  .checkout-page [data-fade].is-revealed,
+  .checkout-page [data-fade]:focus-within {
+    opacity: 1;
+  }
+
+  :where(body:not(.checkout-page)) .site-header {
     animation: header-arrival .55s cubic-bezier(.22, 1, .36, 1) both;
   }
 
   .project-card,
-  .case-image,
-  .insight-cards .insight-card,
-  .solution-grid article,
-  .benefit-grid div,
-  .co-benefit-card,
-  .result-card,
+  .case-feedback .case-image,
+  :where(body:not(.checkout-page)) .case-image,
+  :where(body:not(.checkout-page)) .insight-cards .insight-card,
+  :where(body:not(.checkout-page)) .solution-grid article,
+  :where(body:not(.checkout-page)) .benefit-grid div,
+  :where(body:not(.checkout-page)) .co-benefit-card,
+  :where(body:not(.checkout-page)) .result-card,
   .head-strengths article,
   .head-persona-card,
   .research-audience-cards article,
   .research-method-card,
   .research-objectives-grid article,
-  .text-link,
-  .site-header nav a,
-  .site-footer a {
+  :where(body:not(.checkout-page)) .text-link,
+  :where(body:not(.checkout-page)) .site-header nav a,
+  :where(body:not(.checkout-page)) .site-footer a {
     transition: transform .25s ease, color .25s ease, background .25s ease, box-shadow .25s ease;
   }
 
   .project-card:hover,
   .project-card:focus-visible,
-  .case-image:hover,
-  .insight-cards .insight-card:hover,
-  .solution-grid article:hover,
-  .benefit-grid div:hover,
-  .co-benefit-card:hover,
-  .result-card:hover,
+  .case-feedback .case-image:hover,
+  :where(body:not(.checkout-page)) .case-image:hover,
+  :where(body:not(.checkout-page)) .insight-cards .insight-card:hover,
+  :where(body:not(.checkout-page)) .solution-grid article:hover,
+  :where(body:not(.checkout-page)) .benefit-grid div:hover,
+  :where(body:not(.checkout-page)) .co-benefit-card:hover,
+  :where(body:not(.checkout-page)) .result-card:hover,
   .head-strengths article:hover,
   .head-persona-card:hover,
   .research-audience-cards article:hover,
@@ -551,12 +564,12 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
     box-shadow: 0 .45rem 1.25rem rgba(24, 31, 37, .09);
   }
 
-  .text-link:hover,
-  .text-link:focus-visible,
-  .site-header nav a:hover,
-  .site-header nav a:focus-visible,
-  .site-footer a:hover,
-  .site-footer a:focus-visible {
+  :where(body:not(.checkout-page)) .text-link:hover,
+  :where(body:not(.checkout-page)) .text-link:focus-visible,
+  :where(body:not(.checkout-page)) .site-header nav a:hover,
+  :where(body:not(.checkout-page)) .site-header nav a:focus-visible,
+  :where(body:not(.checkout-page)) .site-footer a:hover,
+  :where(body:not(.checkout-page)) .site-footer a:focus-visible {
     transform: translateY(-.12rem);
   }
 
