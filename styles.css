@@ -422,32 +422,36 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   .mycheckout .case-label { font-size: min(8.6vw, 2.5rem); }
 }
 
-/* MyCheckout heading hierarchy. Keep body text, quotes and data in their original type. */
+/* MyCheckout headings and labels. Preserve the responsive hero and section sizes. */
 .mycheckout :is(h1, h2, h3, .case-label, .case-kicker, .case-tagline, figcaption, th, dt),
 .mycheckout .user-research td + td > span:first-child,
 .mycheckout .user-research td::before {
   font-family: Montserrat, sans-serif;
-  font-weight: 600;
+  font-weight: 500;
+  color: #333333;
   text-transform: uppercase;
   text-wrap: balance;
 }
 .mycheckout .case-hero h1,
 .mycheckout .case-label {
-  font-weight: 700;
+  font-weight: 600;
 }
 .mycheckout .case-label { line-height: 1.1; }
-.mycheckout .case-tagline { font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.2; }
-.mycheckout .process-step > h2,
-.mycheckout .testing-results h2,
-.mycheckout .touchpoint h2 { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.2; }
-.mycheckout .user-research h3,
-.mycheckout .research-subheading,
-.mycheckout .insight-card h3 { font-size: 1.0625rem; line-height: 1.3; letter-spacing: .02em; }
-.mycheckout .research-chart figcaption,
-.mycheckout .user-research th { font-size: .9375rem; line-height: 1.3; }
-.mycheckout .user-research td + td > span:first-child { font-size: .875rem; line-height: 1.35; }
-.mycheckout .co-benefit-card h3,
-.mycheckout .insight-card dt { font-size: .75rem; line-height: 1.4; letter-spacing: .05em; }
+
+.mycheckout .case-tagline,
+.mycheckout h2:not(.case-label),
+.mycheckout h3 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+.mycheckout :is(.case-kicker, figcaption, th, dt),
+.mycheckout .user-research td + td > span:first-child,
+.mycheckout .user-research td::before {
+  font-size: .875rem;
+  line-height: 1.4;
+  letter-spacing: .02em;
+}
 
 /* HEAD Padel — Targeting Audience and Research Methods */
 .head-audience, .head-research { padding-top: 5.1rem; }
