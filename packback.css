@@ -76,6 +76,7 @@
 }
 
 .packback-copy h1 {
+  color: var(--packback-title);
   margin: 0;
   font: 500 12.8cqw/1 Kanit, Arial, sans-serif;
   letter-spacing: normal;
@@ -101,8 +102,9 @@
   .packback-page [data-reveal] { transform: none; transition: opacity 1.2s ease-in-out; }
 }
 
-/* PackBack — 01 The Problem */
+/* PackBack — The Problem */
 .packback {
+  --packback-title: #333333;
   --packback-green: #017354;
   --packback-heading: Kanit, Arial, sans-serif;
 }
@@ -131,11 +133,10 @@
 }
 
 .problem-intro h2 {
-  color: #111714;
+  color: var(--packback-title);
   font: 500 min(4.8vw, 4rem)/.96 var(--packback-heading);
   letter-spacing: -.043em;
 }
-.problem-intro h2 span { color: var(--packback-green); }
 .problem-intro blockquote {
   max-width: 24em;
   padding-left: .85em;
@@ -154,13 +155,12 @@
 }
 
 .problem-layout { grid-template-columns: 40% 52%; justify-content: space-between; }
-.problem-copy { max-width: 27em; }
+.problem-copy { --packback-title: #f2f1ee; max-width: 27em; }
 .problem-copy,
 .packback-stakeholders p { font-size: clamp(1.0625rem, 1.37vw, 1.25rem); line-height: 1.4; }
-.problem-copy h3 { color: #f2f1ee; }
-.problem-copy h3,
-.packback-brief h2,
-.packback-stakeholders h2 {
+.packback-section-title {
+  color: var(--packback-title);
+  text-wrap: balance;
   font: 500 clamp(1.5rem, 2.2vw, 2rem)/1.3 var(--packback-heading);
   letter-spacing: -.02em;
 }
@@ -236,6 +236,7 @@
 .problem-intent h4 { color: #8fd4b9; }
 .problem-intent p { color: rgb(255 255 255 / 85%); }
 .problem-action { background: #f2f1ee; color: var(--packback-green); }
+.problem-action h4 { color: var(--packback-title); }
 .problem-action p { color: #53605a; }
 :is(.problem-intent, .problem-action) p { max-width: 72%; }
 
@@ -262,7 +263,7 @@
   .problem-icon { max-width: 5.75rem; }
 }
 
-/* PackBack — 02 The Brief */
+/* PackBack — The Brief */
 .packback-brief {
   padding-block: clamp(5.5rem, 11vw, 10rem) clamp(5rem, 10vw, 9rem);
   color: #000;
@@ -271,7 +272,6 @@
 .packback-brief h2,
 .packback-stakeholders h2 {
   margin: 0 0 clamp(1.5rem, 2.5vw, 2.25rem);
-  color: var(--packback-green);
 }
 
 .packback-brief blockquote {
@@ -285,12 +285,10 @@
 .packback-brief blockquote strong { color: var(--packback-green); font-weight: inherit; }
 .packback-brief blockquote span { white-space: nowrap; }
 
-/* PackBack — 03 Stakeholders Motivation Analysis */
+/* PackBack — Stakeholders Motivation Analysis */
 .packback-stakeholders {
   padding-bottom: clamp(5rem, 10vw, 9rem);
 }
-
-.packback-stakeholders h2 { text-wrap: balance; }
 
 .packback-stakeholders p {
   margin: 0;
