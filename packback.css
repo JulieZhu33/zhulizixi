@@ -102,7 +102,7 @@
 }
 
 /* PackBack — 01 The Problem */
-.packback-problem {
+.packback {
   --packback-green: #017354;
   --packback-heading: Kanit, Arial, sans-serif;
 }
@@ -111,6 +111,11 @@
 .problem-layout {
   display: grid;
   align-items: end;
+}
+
+.problem-intro,
+.problem-layout,
+.packback-brief {
   max-width: 1200px;
   width: calc(100% - 2 * max(5.7vw, 1.25rem));
   margin-inline: auto;
@@ -149,8 +154,9 @@
 
 .problem-layout { grid-template-columns: 40% 52%; justify-content: space-between; }
 .problem-copy { max-width: 27em; font-size: clamp(1.0625rem, 1.37vw, 1.25rem); line-height: 1.4; }
-.problem-copy h3 {
-  color: #f2f1ee;
+.problem-copy h3 { color: #f2f1ee; }
+.problem-copy h3,
+.packback-brief h2 {
   font: 500 clamp(1.5rem, 2.2vw, 2rem)/1.3 var(--packback-heading);
   letter-spacing: -.02em;
 }
@@ -251,3 +257,25 @@
   .packback-tubes { width: min(100%, 12rem); margin-bottom: 0; }
   .problem-icon { max-width: 5.75rem; }
 }
+
+/* PackBack — 02 The Brief */
+.packback-brief {
+  padding-block: clamp(5.5rem, 11vw, 10rem) clamp(5rem, 10vw, 9rem);
+  color: #000;
+}
+
+.packback-brief h2 {
+  margin: 0 0 clamp(1.5rem, 2.5vw, 2.25rem);
+  color: var(--packback-green);
+}
+
+.packback-brief blockquote {
+  margin: 0;
+  color: inherit;
+  font: 500 clamp(1.875rem, 3.2vw, 2.7rem)/1.12 var(--packback-heading);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.packback-brief blockquote strong { color: var(--packback-green); font-weight: inherit; }
+.packback-brief blockquote span { white-space: nowrap; }
