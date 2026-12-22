@@ -29,16 +29,16 @@
   align-self: end;
 }
 
-.packback-layout img {
+.packback img[data-image] {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-/* Keep the two frames visible until their URLs are supplied. */
-.packback-layout img:not([src]) { visibility: hidden; }
-.packback-layout div:has(> img:not([src])) {
+/* Keep the frames visible until their URLs are supplied. */
+.packback img[data-image]:not([src]) { visibility: hidden; }
+.packback div:has(> img[data-image]:not([src])) {
   background: rgb(182 205 198 / 17%);
   outline: 1px solid rgb(83 96 90 / 16%);
   outline-offset: -1px;
@@ -115,7 +115,8 @@
 
 .problem-intro,
 .problem-layout,
-.packback-brief {
+.packback-brief,
+.packback-stakeholders {
   max-width: 1200px;
   width: calc(100% - 2 * max(5.7vw, 1.25rem));
   margin-inline: auto;
@@ -153,10 +154,13 @@
 }
 
 .problem-layout { grid-template-columns: 40% 52%; justify-content: space-between; }
-.problem-copy { max-width: 27em; font-size: clamp(1.0625rem, 1.37vw, 1.25rem); line-height: 1.4; }
+.problem-copy { max-width: 27em; }
+.problem-copy,
+.packback-stakeholders p { font-size: clamp(1.0625rem, 1.37vw, 1.25rem); line-height: 1.4; }
 .problem-copy h3 { color: #f2f1ee; }
 .problem-copy h3,
-.packback-brief h2 {
+.packback-brief h2,
+.packback-stakeholders h2 {
   font: 500 clamp(1.5rem, 2.2vw, 2rem)/1.3 var(--packback-heading);
   letter-spacing: -.02em;
 }
@@ -264,7 +268,8 @@
   color: #000;
 }
 
-.packback-brief h2 {
+.packback-brief h2,
+.packback-stakeholders h2 {
   margin: 0 0 clamp(1.5rem, 2.5vw, 2.25rem);
   color: var(--packback-green);
 }
@@ -279,3 +284,21 @@
 
 .packback-brief blockquote strong { color: var(--packback-green); font-weight: inherit; }
 .packback-brief blockquote span { white-space: nowrap; }
+
+/* PackBack — 03 Stakeholders Motivation Analysis */
+.packback-stakeholders {
+  padding-bottom: clamp(5rem, 10vw, 9rem);
+}
+
+.packback-stakeholders h2 { text-wrap: balance; }
+
+.packback-stakeholders p {
+  margin: 0;
+  color: #53605A;
+}
+
+.stakeholders-image {
+  width: min(100%, 600px);
+  aspect-ratio: 1;
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+}

@@ -11,6 +11,7 @@ const IMAGE_PLACEHOLDERS = {
   // packback.html — paste the direct image URLs between the quotes.
   "packback-logo": "", // BARROWS logo, 277 × 25
   "packback-hero": "", // Cosmetics and recycling arrow, 600 × 600
+  "packback-stakeholders": "", // Stakeholders Motivation Analysis, 600 × 600
 
   // mycheckout.html — case-study hero (the white frame at the top)
   hero: "",
