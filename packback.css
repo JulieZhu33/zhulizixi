@@ -441,13 +441,15 @@
   scroll-margin-top: var(--content-space);
 }
 
-.packback-market-research h3 {
+.packback-process-step > h3 {
   margin: 0 0 var(--content-space);
   color: var(--packback-title);
   font: 500 clamp(1.25rem, 1.7vw, 1.5rem)/1.3 var(--packback-heading);
 }
 
-.packback-market-research p { margin: 0; }
+.packback-process-step :is(p, figure, h4, h5) { margin: 0; }
+.packback-process-step + .packback-process-step { margin-top: var(--stage-space); }
+.packback-process-step { scroll-margin-top: var(--content-space); }
 
 .market-research-grid {
   display: grid;
@@ -469,4 +471,181 @@
 .packback div.market-research-frame:has(> img[data-image]:not([src])) {
   background: #c4c4c4;
   outline: none;
+}
+
+/* PackBack - User Research, Insights and Design Parameters */
+.packback-process {
+  --research-gap: clamp(.875rem, 2.6vw, 2.25rem);
+  --research-small-gap: clamp(.75rem, 1.25vw, 1rem);
+  --research-card-font: clamp(1rem, 1.25vw, 1.125rem);
+}
+
+.research-pill {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-height: 2.5rem;
+  padding: .5em 1em;
+  border-radius: 999px;
+  background: #1c9067;
+  color: #fff;
+  font: 500 var(--research-card-font)/1.3 var(--packback-heading);
+}
+
+.research-objectives {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--research-gap);
+  align-items: center;
+}
+.research-objectives .research-pill { min-width: clamp(11rem, 18vw, 13.6rem); }
+
+.packback-fieldwork {
+  display: grid;
+  grid-template-columns: minmax(0, 1085fr) minmax(0, 480fr);
+  gap: var(--research-gap);
+  align-items: start;
+  margin-top: var(--content-space);
+}
+
+.research-frame {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+.research-frame img { position: absolute; inset: 0; }
+.packback div.research-frame:has(> img[data-image]:not([src])) {
+  background: #d9d9d9;
+  outline: none;
+}
+.fieldwork-frame { aspect-ratio: 1085 / 417; }
+.fieldwork-photo figcaption {
+  margin-top: .5em;
+  font-size: clamp(.875rem, 1.05vw, 1rem);
+  line-height: 1.35;
+}
+
+.field-observations {
+  display: grid;
+  grid-template-rows: auto repeat(2, minmax(min-content, 1fr));
+  gap: var(--research-small-gap);
+  aspect-ratio: 480 / 417;
+}
+
+.packback-research-stat {
+  background: #fff;
+  border-radius: 12px;
+  font-size: var(--research-card-font);
+  line-height: 1.35;
+}
+.field-observations .packback-research-stat {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: .85rem;
+}
+.packback-research-stat strong, .interview-analysis h5 {
+  font: 700 clamp(1.5rem, 2.15vw, 2rem)/1.15 Karla, Arial, sans-serif;
+  color: var(--packback-green);
+}
+
+.packback-interviews {
+  display: grid;
+  grid-template-columns: minmax(0, 908fr) minmax(0, 653fr);
+  gap: var(--research-gap);
+  margin-top: var(--content-space);
+}
+.interview-copy {
+  display: grid;
+  grid-template-rows: auto auto minmax(min-content, 1fr);
+  gap: var(--research-small-gap);
+}
+.interview-copy .research-pill { justify-self: start; width: min(100%, max(15rem, 53%)); }
+.interview-method {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--research-small-gap);
+  align-items: center;
+  padding: clamp(.875rem, 1.5vw, 1.25rem);
+}
+.interview-numbers { display: grid; gap: .15rem; }
+.interview-numbers strong { white-space: nowrap; }
+.interview-analysis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--research-small-gap);
+  padding: clamp(.875rem, 1.5vw, 1.25rem);
+}
+.thematic-frame { aspect-ratio: 653 / 417; align-self: start; }
+
+.packback-insight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--research-small-gap) clamp(1rem, 3.4vw, 3rem);
+}
+.packback-insight-card {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  min-height: 16.5rem;
+  padding: clamp(1rem, 2.2vw, 2rem);
+  border-radius: 24px;
+  background: #5aad8e;
+  color: #fff;
+  font-size: var(--research-card-font);
+  line-height: 1.35;
+}
+.packback-insight-card h4 {
+  font: 700 clamp(1.125rem, 1.6vw, 1.375rem)/1.2 Karla, Arial, sans-serif;
+  text-transform: uppercase;
+}
+.packback-insight-card h5 {
+  margin-bottom: .55em;
+  color: #034b36;
+  font: 700 .8125rem/1.3 Karla, Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+.packback-parameter-list {
+  display: grid;
+  gap: var(--research-small-gap);
+  margin-top: var(--content-space);
+}
+.packback-parameter-list article {
+  display: grid;
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  gap: var(--research-small-gap);
+  align-items: center;
+  min-height: 5rem;
+  padding: 1rem clamp(1.25rem, 5.7vw, 6.25rem);
+  border-radius: 15px;
+  color: #fff;
+  background: var(--packback-green);
+  font-size: var(--research-card-font);
+}
+.packback-parameter-list h4 { font: 500 1em/1.3 var(--packback-heading); }
+.packback-parameter-list ul { padding-left: 1.15em; margin: 0; }
+
+@media (max-width: 66rem) {
+  .packback-interviews { grid-template-columns: minmax(0, 1fr); }
+  .interview-copy { grid-template-rows: auto auto auto; }
+  .thematic-frame { width: min(100%, 36rem); justify-self: center; }
+}
+
+@media (max-width: 58rem) {
+  .packback-fieldwork { grid-template-columns: minmax(0, 1fr); }
+  .field-observations { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(6rem, auto); aspect-ratio: auto; }
+  .field-observations .research-pill { grid-column: 1 / -1; }
+  .packback-insight-grid { grid-template-columns: minmax(0, 1fr); }
+  .packback-insight-card { grid-row: auto; grid-template-rows: auto; min-height: auto; gap: 1.2rem; }
+}
+
+@media (max-width: 34rem) {
+  .research-objectives { grid-template-columns: minmax(0, 1fr); gap: var(--research-small-gap); }
+  .research-objectives .research-pill { min-width: 0; justify-self: start; }
+  .interview-method { grid-template-columns: minmax(0, 1fr); }
+  .interview-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .interview-numbers strong { font-size: clamp(1.4rem, 6vw, 1.75rem); }
+  .packback-parameter-list article { grid-template-columns: minmax(0, 1fr); }
 }

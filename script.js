@@ -30,6 +30,8 @@ const IMAGE_PLACEHOLDERS = {
   // PackBack Process — Market Research, 755 × 625.
   "packback-market-research-1": "",
   "packback-market-research-2": "",
+  "packback-fieldwork": "", // 1085 × 417
+  "packback-thematic-analysis": "", // 653 × 417
 
   // mycheckout.html — case-study hero (the white frame at the top)
   hero: "",
@@ -90,7 +92,7 @@ if (!prefersReducedMotion) {
         .research-grid > *, .insight-card, .testing-grid > *,
         .testing-results > h2, .result-card, .site-footer
       `)
-    : document.querySelectorAll('main > section:not(.case-process, .packback-solution), .packback-solution > *, .site-footer');
+    : document.querySelectorAll('main > section:not(.case-process, .packback-solution, .packback-process), .packback-solution > *, .packback-process > :not(.packback-user-research), .packback-user-research > *, .site-footer');
 
   const showTarget = (target) => {
     target.classList.add('is-revealed');
