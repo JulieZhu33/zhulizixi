@@ -3,7 +3,7 @@
   container-type: inline-size;
   max-width: 1200px;
   margin-inline: auto;
-  padding: clamp(1.5rem, 3vw, 2.25rem) 0 clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0 var(--section-space);
   width: calc(100% - 2 * max(5.7vw, 1.25rem));
 }
 
@@ -104,6 +104,9 @@
 
 /* PackBack — The Problem */
 .packback {
+  --section-space: clamp(5rem, 10vw, 9rem);
+  --content-space: clamp(1.5rem, 2.5vw, 2.25rem);
+  --stage-space: clamp(2rem, 4vw, 3.5rem);
   --packback-title: #333333;
   --packback-green: #017354;
   --packback-heading: Kanit, Arial, sans-serif;
@@ -118,7 +121,8 @@
 .problem-intro,
 .problem-layout,
 .packback-brief,
-.packback-stakeholders {
+.packback-stakeholders,
+.packback-solution {
   max-width: 1200px;
   width: calc(100% - 2 * max(5.7vw, 1.25rem));
   margin-inline: auto;
@@ -129,7 +133,7 @@
 .problem-intro {
   grid-template-columns: 50% 1fr;
   gap: 3%;
-  padding-block: clamp(1rem, 2vw, 2rem) clamp(2rem, 3.5vw, 3rem);
+  padding-bottom: var(--stage-space);
 }
 
 .problem-intro h2 {
@@ -157,7 +161,8 @@
 .problem-layout { grid-template-columns: 40% 52%; justify-content: space-between; }
 .problem-copy { --packback-title: #f2f1ee; max-width: 27em; }
 .problem-copy,
-.packback-stakeholders p { font-size: clamp(1.0625rem, 1.37vw, 1.25rem); line-height: 1.4; }
+.packback-stakeholders p,
+.packback-solution { font-size: clamp(1.0625rem, 1.37vw, 1.25rem); line-height: 1.4; }
 .packback-section-title {
   color: var(--packback-title);
   text-wrap: balance;
@@ -265,13 +270,14 @@
 
 /* PackBack — The Brief */
 .packback-brief {
-  padding-block: clamp(5.5rem, 11vw, 10rem) clamp(5rem, 10vw, 9rem);
+  padding-block: var(--section-space);
   color: #000;
 }
 
 .packback-brief h2,
-.packback-stakeholders h2 {
-  margin: 0 0 clamp(1.5rem, 2.5vw, 2.25rem);
+.packback-stakeholders h2,
+.packback-solution h2 {
+  margin: 0 0 var(--content-space);
 }
 
 .packback-brief blockquote {
@@ -286,8 +292,9 @@
 .packback-brief blockquote span { white-space: nowrap; }
 
 /* PackBack — Stakeholders Motivation Analysis */
-.packback-stakeholders {
-  padding-bottom: clamp(5rem, 10vw, 9rem);
+.packback-stakeholders,
+.packback-solution {
+  padding-bottom: var(--section-space);
 }
 
 .packback-stakeholders p {
@@ -298,5 +305,123 @@
 .stakeholders-image {
   width: min(100%, 600px);
   aspect-ratio: 1;
-  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+  margin: var(--stage-space) auto 0;
+}
+
+/* PackBack — Solution */
+.packback-solution {
+  --image-gap: clamp(.875rem, 2.6vw, 2.25rem);
+  color: #53605A;
+  scroll-margin-top: var(--content-space);
+}
+
+.packback-solution p { margin: 0; }
+.solution-stage { margin-top: var(--stage-space); }
+.solution-stage h3 {
+  margin: 0 0 var(--content-space);
+  width: min(100%, 11.55em);
+  padding: .55em 1em;
+  border-radius: 2em;
+  background: #1c9067;
+  color: white;
+  text-align: center;
+  font: 500 1em/1.4 var(--packback-heading);
+}
+
+.solution-frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  align-self: center;
+}
+.solution-frame img { position: absolute; inset: 0; }
+.packback-solution div.solution-frame:has(> img[data-image]:not([src])) {
+  background: #c4c4c4;
+  outline: none;
+}
+
+.solution-phones, .solution-reminder, .solution-return, .solution-results {
+  display: grid;
+  gap: var(--image-gap);
+}
+
+.solution-stage > p + div { margin-top: var(--content-space); }
+.solution-phones { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.solution-phones .solution-frame { aspect-ratio: 297 / 601; }
+.solution-reminder {
+  grid-template-columns: 18.46% 1fr;
+  align-items: center;
+  margin-top: var(--image-gap);
+}
+.solution-reminder .solution-frame { aspect-ratio: 311 / 110; }
+
+.solution-return { grid-template-columns: 35.25% 1fr; align-items: center; }
+.solution-wide { aspect-ratio: 1041 / 601; }
+.solution-station {
+  display: grid;
+  grid-template-columns: 40.2% 1fr;
+  align-items: center;
+}
+.solution-station .solution-frame { aspect-ratio: 239 / 601; }
+.solution-station ul {
+  --leader: clamp(2rem, 3.4vw, 3rem);
+  display: grid;
+  gap: 1.35em;
+  list-style: none;
+  padding: 0 0 0 calc(var(--leader) + .6em);
+  margin: 0;
+  font-size: clamp(.9375rem, 1.15vw, 1rem);
+  line-height: 1.35;
+}
+.solution-station li { position: relative; }
+.solution-station li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + .6em);
+  width: var(--leader);
+  height: 3px;
+  transform: rotate(180deg);
+  background: url("assets/packback/station-line-1.svg") center / contain no-repeat;
+}
+.solution-station li:nth-child(2)::before { content: none; }
+.solution-station li:nth-child(3)::before { background-image: url("assets/packback/station-line-2.svg"); }
+.solution-station li:last-child::before {
+  width: calc(var(--leader) * .7);
+  background-image: url("assets/packback/station-line-3.svg");
+}
+
+.solution-results {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: var(--content-space);
+}
+.solution-results > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-items: end;
+}
+.solution-results p { align-self: start; }
+.solution-results .solution-phones {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 79%;
+}
+.solution-dashboard { aspect-ratio: 817 / 591; align-self: end; }
+
+@media (max-width: 76rem) {
+  .solution-return { grid-template-columns: 1fr; }
+  .solution-station { grid-template-columns: min(30%, 11rem) 1fr; }
+  .solution-station ul { font-size: 1em; }
+}
+@media (max-width: 52rem) {
+  .solution-results { grid-template-columns: 1fr; }
+  .solution-results .solution-phones { width: min(100%, 29rem); }
+  .solution-reminder { grid-template-columns: 32% 1fr; }
+}
+@media (max-width: 44rem) {
+  .solution-stage > .solution-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .solution-stage > .solution-phones > :last-child { grid-column: span 2; width: calc((100% - var(--image-gap)) / 2); justify-self: center; }
+  .solution-reminder { grid-template-columns: 1fr; }
+  .solution-reminder .solution-frame { max-width: 19.4375rem; }
+  .solution-station ul { --leader: 1.35rem; font-size: .9375rem; gap: 1em; }
 }

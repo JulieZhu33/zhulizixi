@@ -13,6 +13,19 @@ const IMAGE_PLACEHOLDERS = {
   "packback-hero": "", // Cosmetics and recycling arrow, 600 × 600
   "packback-stakeholders": "", // Stakeholders Motivation Analysis, 600 × 600
 
+  // PackBack Solution — paste direct image URLs in page order.
+  "packback-pre-1": "", // 297 × 601
+  "packback-pre-2": "", // 297 × 601
+  "packback-pre-3": "", // 297 × 601
+  "packback-pre-4": "", // 297 × 601
+  "packback-pre-5": "", // 297 × 601
+  "packback-reminder": "", // 311 × 110
+  "packback-station": "", // 239 × 601
+  "packback-return": "", // 1041 × 601
+  "packback-wallet": "", // 297 × 601
+  "packback-impact": "", // 297 × 601
+  "packback-dashboard": "", // 817 × 591
+
   // mycheckout.html — case-study hero (the white frame at the top)
   hero: "",
   // mycheckout.html — brief section
@@ -72,7 +85,7 @@ if (!prefersReducedMotion) {
         .research-grid > *, .insight-card, .testing-grid > *,
         .testing-results > h2, .result-card, .site-footer
       `)
-    : document.querySelectorAll('main > section:not(.case-process), .site-footer');
+    : document.querySelectorAll('main > section:not(.case-process, .packback-solution), .packback-solution > *, .site-footer');
 
   const showTarget = (target) => {
     target.classList.add('is-revealed');
