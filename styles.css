@@ -427,7 +427,6 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .mycheckout .user-research td + td > span:first-child,
 .mycheckout .user-research td::before {
   font-family: Karla, Arial, sans-serif;
-  font-weight: 500;
   color: #333333;
   text-transform: uppercase;
   text-wrap: balance;
@@ -450,6 +449,7 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .mycheckout :is(.case-kicker, figcaption, th, dt),
 .mycheckout .user-research td + td > span:first-child,
 .mycheckout .user-research td::before {
+  font-weight: 500;
   font-size: 1.25rem;
   line-height: 1.4;
   letter-spacing: .02em;
