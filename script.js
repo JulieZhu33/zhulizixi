@@ -32,6 +32,8 @@ const IMAGE_PLACEHOLDERS = {
   "packback-market-research-2": "",
   "packback-fieldwork": "", // 1085 × 417
   "packback-thematic-analysis": "", // 653 × 417
+  "packback-testing-1": "", // 1749 × 410
+  "packback-testing-2": "", // 1749 × 337
 
   // mycheckout.html — case-study hero (the white frame at the top)
   hero: "",
