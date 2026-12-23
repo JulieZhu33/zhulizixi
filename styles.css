@@ -928,3 +928,53 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   .head-finding-stat { grid-template-columns: minmax(0, 1fr); }
   .head-finding-bar { max-width: 8rem; margin-top: .75rem; }
 }
+
+
+/* REPLAY — Market position racket price comparison */
+.head-market > div { min-width: 0; }
+.head-price-comparison {
+  width: 100%;
+  max-width: 39.25rem;
+  margin: 1.75rem 0 0;
+  padding: 1rem 1.6rem .9rem;
+  border: 3px solid #2376bc;
+  background: #cbe1f3;
+  scroll-margin-top: 6rem;
+}
+.head-price-comparison h3 {
+  margin: 0 0 .5rem;
+  color: #2376bc;
+  font: 700 1.25rem/1.6 Karla, sans-serif;
+  text-transform: uppercase;
+}
+.head-price-scroll { width: 100%; overflow-x: auto; }
+.head-price-scroll:focus-visible { outline: 2px solid #2376bc; outline-offset: 3px; }
+.head-price-comparison table {
+  width: 100%;
+  min-width: 34.75rem;
+  border-collapse: collapse;
+  color: #101010;
+  font: 400 1.25rem/1.25 Karla, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.head-price-comparison th, .head-price-comparison td {
+  padding: .65rem .25rem;
+  text-align: center;
+  white-space: nowrap;
+}
+.head-price-comparison th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.head-price-comparison td:last-child, .head-price-comparison thead th:last-child { padding-right: 0; }
+.head-price-comparison thead th { font-weight: 500; }
+.head-price-comparison tbody th { font-weight: 400; }
+.head-price-comparison .head-price-highlight { color: #2376bc; }
+.head-price-comparison figcaption {
+  margin-top: .55rem;
+  font: 400 .75rem/1.4 Karla, sans-serif;
+}
+@media (max-width: 700px) {
+  .head-price-comparison { padding: 1rem; }
+  .head-price-comparison table { min-width: 32rem; font-size: 1.125rem; }
+}
