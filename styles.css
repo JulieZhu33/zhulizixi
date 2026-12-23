@@ -1162,7 +1162,7 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 }
 /* Preserve the EAST cards' original oversized decorative initials. */
 .head-padel .head-east-card {
-  grid-template-columns: minmax(7rem, 21%) 24% minmax(0, 1fr);
+  grid-template-columns: minmax(9rem, 21%) 24% minmax(0, 1fr);
 }
 .head-padel .head-east-heading span {
   font-family: Karla, Arial, sans-serif;
@@ -1185,6 +1185,9 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   .head-padel .head-market-bar > span:first-child { font-size: 1.125rem; }
 }
 @media (max-width: 520px) {
-  .head-padel .head-east-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .head-padel .head-east-card { grid-template-columns: minmax(9rem, 1fr) minmax(0, 1fr); }
   .head-padel .head-east-heading span { font-size: 4.8rem; }
+}
+@media (max-width: 360px) {
+  .head-padel .head-east-card { grid-template-columns: minmax(0, 1fr); }
 }
