@@ -521,14 +521,14 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
     transform: translateY(0);
   }
 
-  /* MyCheckout uses opacity alone except for the feedback image row. */
-  .checkout-page [data-fade] {
+  /* MyCheckout and REPLAY use opacity alone, except MyCheckout's feedback image row. */
+  :is(.checkout-page, .replay-page) [data-fade] {
     opacity: 0;
     transition: opacity 1.2s ease-in-out;
   }
 
-  .checkout-page [data-fade].is-revealed,
-  .checkout-page [data-fade]:focus-within {
+  :is(.checkout-page, .replay-page) [data-fade].is-revealed,
+  :is(.checkout-page, .replay-page) [data-fade]:focus-within {
     opacity: 1;
   }
 
@@ -538,17 +538,17 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 
   .project-card,
   .case-feedback .case-image,
-  :where(body:not(.checkout-page)) .case-image,
-  :where(body:not(.checkout-page)) .insight-cards .insight-card,
-  :where(body:not(.checkout-page)) .solution-grid article,
-  :where(body:not(.checkout-page)) .benefit-grid div,
-  :where(body:not(.checkout-page)) .co-benefit-card,
-  :where(body:not(.checkout-page)) .result-card,
-  .head-strengths article,
-  .head-persona-card,
-  .research-audience-cards article,
-  .research-method-card,
-  .research-objectives-grid article,
+  :where(body:not(.checkout-page, .replay-page)) .case-image,
+  :where(body:not(.checkout-page, .replay-page)) .insight-cards .insight-card,
+  :where(body:not(.checkout-page, .replay-page)) .solution-grid article,
+  :where(body:not(.checkout-page, .replay-page)) .benefit-grid div,
+  :where(body:not(.checkout-page, .replay-page)) .co-benefit-card,
+  :where(body:not(.checkout-page, .replay-page)) .result-card,
+  :where(body:not(.replay-page)) .head-strengths article,
+  :where(body:not(.replay-page)) .head-persona-card,
+  :where(body:not(.replay-page)) .research-audience-cards article,
+  :where(body:not(.replay-page)) .research-method-card,
+  :where(body:not(.replay-page)) .research-objectives-grid article,
   :where(body:not(.checkout-page)) .text-link,
   :where(body:not(.checkout-page)) .site-header nav a,
   :where(body:not(.checkout-page)) .site-footer a {
@@ -558,17 +558,17 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   .project-card:hover,
   .project-card:focus-visible,
   .case-feedback .case-image:hover,
-  :where(body:not(.checkout-page)) .case-image:hover,
-  :where(body:not(.checkout-page)) .insight-cards .insight-card:hover,
-  :where(body:not(.checkout-page)) .solution-grid article:hover,
-  :where(body:not(.checkout-page)) .benefit-grid div:hover,
-  :where(body:not(.checkout-page)) .co-benefit-card:hover,
-  :where(body:not(.checkout-page)) .result-card:hover,
-  .head-strengths article:hover,
-  .head-persona-card:hover,
-  .research-audience-cards article:hover,
-  .research-method-card:hover,
-  .research-objectives-grid article:hover {
+  :where(body:not(.checkout-page, .replay-page)) .case-image:hover,
+  :where(body:not(.checkout-page, .replay-page)) .insight-cards .insight-card:hover,
+  :where(body:not(.checkout-page, .replay-page)) .solution-grid article:hover,
+  :where(body:not(.checkout-page, .replay-page)) .benefit-grid div:hover,
+  :where(body:not(.checkout-page, .replay-page)) .co-benefit-card:hover,
+  :where(body:not(.checkout-page, .replay-page)) .result-card:hover,
+  :where(body:not(.replay-page)) .head-strengths article:hover,
+  :where(body:not(.replay-page)) .head-persona-card:hover,
+  :where(body:not(.replay-page)) .research-audience-cards article:hover,
+  :where(body:not(.replay-page)) .research-method-card:hover,
+  :where(body:not(.replay-page)) .research-objectives-grid article:hover {
     transform: translateY(-.15rem);
     box-shadow: 0 .45rem 1.25rem rgba(24, 31, 37, .09);
   }
