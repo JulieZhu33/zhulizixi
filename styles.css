@@ -647,7 +647,7 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   .head-east-card ul { grid-column: 1 / -1; }
 }
 
-/* REPLAY Process — horizontal market research, inspired by the PackBack Problem layout. */
+/* REPLAY Process — editorial market research infographic, aligned with the findings below. */
 .head-process { padding: 5.1rem 0 0; }
 .head-process > .case-label {
   display: flex;
@@ -663,142 +663,216 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   background: #2376bc;
 }
 .head-market-band {
-  padding: clamp(3rem, 5.3vw, 5rem) max(5.7vw, 1.25rem) clamp(3.5rem, 7vw, 6.5rem);
-  background: #2376bc;
-  color: #fff;
+  --market-blue: #2376bc;
+  --market-light: #cbe1f3;
+  --market-paper: #f4f3f0;
+  --market-ink: #333333;
+  padding: 0 max(5.7vw, 1.25rem);
+  color: var(--market-ink);
 }
 .head-market-research-layout {
   display: grid;
-  grid-template-columns: minmax(0, 36%) minmax(0, 59%);
-  justify-content: space-between;
-  align-items: center;
+  grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+  grid-template-areas: "social age"
+                       "population purchase";
+  align-items: stretch;
+}
+.head-market-research-copy {
+  grid-area: social;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 1px solid rgb(35 118 188 / 24%);
+  padding: clamp(2rem, 3vw, 3.25rem) clamp(1.75rem, 4vw, 4rem) clamp(2rem, 3vw, 3.25rem) 0;
 }
 .head-market-research-copy h3 {
   margin: 0 0 1.5rem;
+  color: var(--market-ink);
   font: 500 1.5rem/1.2 Montserrat, sans-serif;
 }
 .head-market-band p {
   margin: 0;
-  font: 400 clamp(1rem, 1.25vw, 1.25rem)/1.4 Karla, Arial, sans-serif;
+  font: 400 clamp(1.05rem, 1.25vw, 1.25rem)/1.4 Karla, Arial, sans-serif;
 }
 .head-market-bars {
   display: grid;
-  gap: .95rem;
-  margin-top: 2rem;
+  gap: 1.35rem;
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
 }
 .head-market-bar {
   display: grid;
-  grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 1.65fr) 2.75rem;
+  grid-template-columns: minmax(7rem, .85fr) minmax(0, 2.25fr) minmax(3rem, max-content);
   align-items: center;
-  column-gap: .85rem;
-  font: 400 clamp(1rem, 1.25vw, 1.25rem)/1.2 Karla, Arial, sans-serif;
+  column-gap: clamp(.6rem, 1.3vw, 1.25rem);
+  font: 400 clamp(1.05rem, 1.25vw, 1.25rem)/1.2 Karla, Arial, sans-serif;
 }
 .head-market-bar-track {
   display: block;
-  height: 1rem;
+  height: clamp(1.05rem, 1.5vw, 1.5rem);
+  overflow: hidden;
   border-radius: 999px;
-  background: rgb(255 255 255 / 16%);
+  background: var(--market-light);
 }
 .head-market-bar-track > span {
   display: block;
   width: var(--share);
   height: 100%;
-  background: linear-gradient(90deg, #fff, #cbe1f3);
+  background: var(--market-blue);
   border-radius: inherit;
 }
+.head-market-bar:first-child .head-market-bar-track > span {
+  background: repeating-linear-gradient(125deg, transparent 0 7px, rgb(255 255 255 / 42%) 7px 8px), var(--market-blue);
+}
 .head-market-bar strong {
-  font-weight: 600;
+  color: var(--market-blue);
+  font: 700 clamp(1.35rem, 2vw, 2rem)/1 Karla, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   text-align: right;
 }
-.head-market-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  align-items: stretch;
-}
-.head-market-stat-card {
-  min-width: 0;
-  padding: clamp(1.25rem, 2vw, 2rem);
-  border-radius: 1rem;
-}
+.head-market-stats { display: contents; }
+.head-market-stat-card { min-width: 0; }
 .head-market-population {
-  grid-column: 1 / -1;
+  grid-area: population;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 3rem);
-  background: #cbe1f3;
-  color: #333;
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  border-top: 1px solid rgb(35 118 188 / 24%);
+  border-bottom: 1px solid rgb(35 118 188 / 24%);
+  padding: clamp(2rem, 3vw, 3.25rem) clamp(1.75rem, 4vw, 4rem) clamp(2rem, 3vw, 3.25rem) 0;
 }
-.head-market-population > div + div { border-left: 1px solid rgb(35 118 188 / 25%); padding-left: clamp(1.5rem, 3vw, 3rem); }
+.head-market-population > div { min-width: 0; }
+.head-market-population-graphic {
+  width: min(100%, 10.5rem);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 0 0 1.1rem;
+}
+/* Circle areas, rather than diameters, are proportional to 6.2M and 0.4M. */
+.head-market-population-circle {
+  display: block;
+  width: var(--diameter);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--market-blue);
+}
 .head-market-figure {
   display: block;
-  margin: 0 0 .45rem;
-  font: 800 clamp(2.5rem, 3vw, 3rem)/1 Karla, Arial, sans-serif;
-  letter-spacing: -.035em;
+  margin: 0 0 .6rem;
+  font: 700 clamp(3rem, 4.4vw, 4.6rem)/.95 Karla, Arial, sans-serif;
+  letter-spacing: -.06em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .head-market-figure small {
   font: inherit;
-  font-size: .667em;
-  letter-spacing: -.02em;
+  font-size: .56em;
+  letter-spacing: -.025em;
 }
-.head-market-population .head-market-figure { color: #2376bc; }
+.head-market-population .head-market-figure { color: var(--market-blue); }
+.head-market-age, .head-market-purchase {
+  padding: clamp(1.65rem, 3vw, 3.25rem);
+  background: var(--market-blue);
+  color: #fff;
+}
 .head-market-age {
+  grid-area: age;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-}
-.head-market-age, .head-market-purchase {
-  color: #fff;
-  background: #1e659e;
-  border: 1px solid rgb(255 255 255 / 26%);
+  justify-content: center;
+  gap: 1.4rem;
 }
 .head-market-age-graphic {
   position: relative;
-  width: 8.5rem;
-  height: 6.9rem;
-  display: flex;
-  align-items: center;
+  width: min(100%, 10.5rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
 }
-.head-market-age-graphic .head-market-figure { position: relative; z-index: 1; margin: 0; }
-/* Live percentage chart: its arc is generated from the displayed research value. */
+.head-market-age-graphic .head-market-figure {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(2.9rem, 4.2vw, 4.1rem);
+}
 .head-market-age-arc {
   position: absolute;
-  right: 0;
-  width: 6.875rem;
-  height: 6.875rem;
+  inset: 0;
   border-radius: 50%;
-  background: conic-gradient(#fff 0 var(--share), transparent var(--share) 100%);
-  mask-image: radial-gradient(farthest-side, transparent calc(100% - 22px), black calc(100% - 21px));
+  background: conic-gradient(#fff 0 var(--share), rgb(255 255 255 / 23%) var(--share) 100%);
+}
+.head-market-age-arc::after {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: var(--market-blue);
 }
 .head-market-purchase {
+  grid-area: purchase;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 25%);
 }
 .head-market-purchase > div + div {
   padding-top: 1.5rem;
-  border-top: 1px solid rgb(255 255 255 / 26%);
+  border-top: 1px solid rgb(255 255 255 / 25%);
 }
-@media (max-width: 1100px) {
-  .head-market-research-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-  .head-market-research-copy { max-width: 46rem; }
+.head-market-purchase .head-market-figure {
+  font-size: clamp(2.75rem, 3.9vw, 4.25rem);
+}
+@media (max-width: 1050px) {
+  .head-market-research-copy, .head-market-population { padding-right: 1.75rem; }
+  .head-market-age, .head-market-purchase { padding: 1.6rem; }
+  .head-market-figure { font-size: clamp(2.75rem, 4.4vw, 3.8rem); }
+}
+@media (max-width: 800px) {
+  .head-market-research-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "social" "population" "age" "purchase";
+  }
+  .head-market-research-copy, .head-market-population { padding: 2rem 0; }
+  .head-market-population { border-bottom: 0; gap: 1.25rem; }
+  .head-market-age {
+    display: grid;
+    grid-template-columns: minmax(8.5rem, .44fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .head-market-purchase {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .head-market-purchase > div + div {
+    padding: 0 0 0 1.5rem;
+    border-top: 0;
+    border-left: 1px solid rgb(255 255 255 / 25%);
+  }
 }
 @media (max-width: 700px) {
   .head-process { padding-top: 4.5rem; }
   .head-process > .case-label { margin-bottom: 2.5rem; }
   .head-process > .case-label::after { width: 3.5rem; }
-  .head-market-research-layout { gap: 2rem; }
-  .head-market-stats { grid-template-columns: minmax(0, 1fr); }
-  .head-market-stat-card { padding: 1.5rem; }
-  .head-market-population { gap: 1rem; }
-  .head-market-population > div + div { padding-left: 1rem; }
-  .head-market-bar { grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 1.5fr) 2.5rem; gap: .5rem; }
 }
-@media (max-width: 360px) {
-  .head-market-population { grid-template-columns: minmax(0, 1fr); }
-  .head-market-population > div + div { border-left: 0; border-top: 1px solid rgb(35 118 188 / 25%); padding: 1rem 0 0; }
+@media (max-width: 460px) {
+  .head-market-bar { grid-template-columns: minmax(6.1rem, .95fr) minmax(0, 1.6fr) minmax(2.6rem, max-content); gap: .45rem; }
+  .head-market-population-graphic { width: min(100%, 8.5rem); }
+  .head-market-population .head-market-figure { font-size: 2.75rem; }
+  .head-market-age, .head-market-purchase { grid-template-columns: minmax(0, 1fr); }
+  .head-market-purchase > div + div {
+    padding: 1.5rem 0 0;
+    border-left: 0;
+    border-top: 1px solid rgb(255 255 255 / 25%);
+  }
 }
 
 /* REPLAY — Editorial research infographic; each survey finding is paired with its interview evidence. */
