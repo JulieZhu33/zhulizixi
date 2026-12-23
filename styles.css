@@ -481,8 +481,8 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 @media (max-width: 700px) { .head-audience, .head-research { padding-top: 4.5rem; }.head-audience > .case-label, .head-research > .case-label { margin-bottom: 2.5rem; }.head-persona, .research-audience-cards, .research-methods-grid, .research-objectives-grid { grid-template-columns: 1fr; gap: 1rem; }.head-persona-image, .head-persona-card { min-height: auto; height: 25rem; }.head-persona-card { height: auto; padding: 3rem 2rem; }.head-persona-card h2 { margin-bottom: 2.5rem; }.research-audience-cards article, .research-method-card, .research-objectives-grid article { min-height: auto; padding: 2rem; } }
 
 /* Refined presentation for the HEAD Padel audience and research sections. */
-.head-audience > .case-label, .head-research > .case-label { display: flex; align-items: center; gap: 1.25rem; }
-.head-audience > .case-label::after, .head-research > .case-label::after { content: ""; width: min(16vw, 14rem); height: .3rem; border-radius: 999px; background: #2376bc; }
+
+
 .head-persona { gap: 2.6rem; align-items: stretch; }
 .head-persona-image { border-radius: 1.5rem; box-shadow: 1rem 1rem 0 rgba(35, 118, 188, .12); }
 .head-persona-card { display: flex; flex-direction: column; justify-content: center; padding: 4.5rem 9%; border-radius: 1.5rem; background: linear-gradient(135deg, #dcecf8 0%, #cbe1f3 100%); }
@@ -504,7 +504,7 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .research-objectives-grid article:nth-child(2) { background: linear-gradient(135deg, #dcecf8 0%, #cbe1f3 100%); }
 .research-objectives-grid h2 { margin-bottom: 2rem; color: #2376bc; font: 700 1.25rem/1.2 Montserrat, sans-serif; text-transform: uppercase; }
 .research-objectives-grid li + li { margin-top: .35rem; }
-@media (max-width: 700px) { .head-audience > .case-label::after, .head-research > .case-label::after { width: 3.5rem; }.head-persona { gap: 1.25rem; }.head-persona-image { box-shadow: .5rem .5rem 0 rgba(35, 118, 188, .12); }.head-persona-card dl div { grid-template-columns: 1fr; gap: .35rem; }.research-audience-cards, .research-methods-grid, .research-objectives-grid { gap: 1rem; }.research-methods-grid { margin-top: 1.5rem; }.research-objectives-grid { margin-top: 1rem; }.research-audience-cards article, .research-method-card, .research-objectives-grid article { border-radius: 1.1rem; } }
+@media (max-width: 700px) { .head-persona { gap: 1.25rem; }.head-persona-image { box-shadow: .5rem .5rem 0 rgba(35, 118, 188, .12); }.head-persona-card dl div { grid-template-columns: 1fr; gap: .35rem; }.research-audience-cards, .research-methods-grid, .research-objectives-grid { gap: 1rem; }.research-methods-grid { margin-top: 1.5rem; }.research-objectives-grid { margin-top: 1rem; }.research-audience-cards article, .research-method-card, .research-objectives-grid article { border-radius: 1.1rem; } }
 
 /* ── Subtle portfolio motion ───────────────────────────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
@@ -650,18 +650,9 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 /* REPLAY Process — editorial market research infographic, aligned with the findings below. */
 .head-process { padding: 5.1rem 0 0; }
 .head-process > .case-label {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
   margin: 0 max(5.7vw, 1.25rem) 4.5rem;
 }
-.head-process > .case-label::after {
-  content: "";
-  width: min(16vw, 14rem);
-  height: .3rem;
-  border-radius: 999px;
-  background: #2376bc;
-}
+
 .head-market-band {
   --market-blue: #2376bc;
   --market-light: #cbe1f3;
@@ -861,7 +852,7 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 @media (max-width: 700px) {
   .head-process { padding-top: 4.5rem; }
   .head-process > .case-label { margin-bottom: 2.5rem; }
-  .head-process > .case-label::after { width: 3.5rem; }
+  
 }
 @media (max-width: 460px) {
   .head-market-bar { grid-template-columns: minmax(6.1rem, .95fr) minmax(0, 1.6fr) minmax(2.6rem, max-content); gap: .45rem; }
@@ -884,19 +875,9 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   padding-top: 0;
 }
 .head-findings > .case-label {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
   margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
-.head-findings > .case-label::after {
-  content: "";
-  width: min(16vw, 14rem);
-  height: .3rem;
-  flex-shrink: 0;
-  border-radius: 999px;
-  background: var(--finding-blue);
-}
+
 .head-findings-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1075,8 +1056,8 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   .head-finding-quotes { padding: 1.6rem; }
 }
 @media (max-width: 800px) {
-  .head-findings > .case-label { gap: .85rem; font-size: clamp(1.45rem, 6vw, 2.5rem); }
-  .head-findings > .case-label::after { width: 3.5rem; }
+  .head-findings > .case-label { font-size: clamp(1.45rem, 6vw, 2.5rem); }
+  
   .head-finding-card { grid-template-columns: minmax(0, 1fr); }
   .head-finding-stat {
     grid-template-columns: minmax(8.5rem, .42fr) minmax(0, 1fr);
@@ -1096,7 +1077,6 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   }
 }
 @media (max-width: 460px) {
-  .head-findings > .case-label::after { width: 1.8rem; }
   .head-finding-stat { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .head-finding-metric { width: min(100%, 12rem); margin-inline: 0; }
   .head-finding-metric--arc, .head-finding-metric--fill { justify-items: center; }
