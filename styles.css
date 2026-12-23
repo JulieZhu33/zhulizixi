@@ -742,11 +742,13 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   font-size: .667em;
   letter-spacing: -.02em;
 }
-.head-market-population .head-market-figure, .head-market-purchase .head-market-figure { color: #2376bc; }
+.head-market-population .head-market-figure { color: #2376bc; }
 .head-market-age {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+.head-market-age, .head-market-purchase {
   color: #fff;
   background: #1e659e;
   border: 1px solid rgb(255 255 255 / 26%);
@@ -774,12 +776,10 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   flex-direction: column;
   justify-content: center;
   gap: 1.5rem;
-  background: #f4f3f0;
-  color: #333;
 }
 .head-market-purchase > div + div {
   padding-top: 1.5rem;
-  border-top: 1px solid rgb(35 118 188 / 25%);
+  border-top: 1px solid rgb(255 255 255 / 26%);
 }
 @media (max-width: 1100px) {
   .head-market-research-layout { grid-template-columns: 1fr; gap: 2.5rem; }
