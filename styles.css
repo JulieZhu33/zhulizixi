@@ -1279,7 +1279,8 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 #projects .project-card__caption {
   position: absolute;
   z-index: 2;
-  top: 50%;
+  top: auto;
+  bottom: clamp(1.1rem, 2.3vw, 1.8rem);
   left: 0;
   right: auto;
   display: flex;
@@ -1290,7 +1291,7 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   padding: 0 clamp(1.25rem, 2.8vw, 2rem);
   background: transparent;
   color: #171717;
-  transform: translateY(-50%);
+  transform: none;
   pointer-events: none;
 }
 #projects .project-card__heading {
@@ -1374,10 +1375,12 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   #projects .project-card__caption {
     position: relative;
     grid-area: 1 / 1 / 2 / 2;
-    align-self: center;
+    align-self: end;
     justify-self: start;
     top: auto;
+    bottom: auto;
     left: auto;
+    padding-bottom: 1.1rem;
     transform: none;
   }
   #projects .project-card__reveal {
