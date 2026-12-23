@@ -674,9 +674,23 @@
   margin: 0;
   padding: clamp(1rem, 1.8vw, 1.5rem);
   border-radius: 24px;
-  box-shadow: 0 5px 15px rgb(0 0 0 / 15%);
+  box-shadow: none;
   text-align: center;
   font-family: Karla, Arial, sans-serif;
+}
+/* Result cards: lift only while hovered by a mouse. */
+@media (hover: hover) and (pointer: fine) {
+  .packback-results .packback-result-card:hover {
+    box-shadow: 0 7px 16px rgb(0 0 0 / 10%);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .packback-results .packback-result-card {
+    transition: transform 280ms ease, box-shadow 280ms ease;
+  }
+  .packback-results .packback-result-card:hover {
+    transform: translateY(-5px);
+  }
 }
 .packback-result-card dt {
   margin: .15em 0 0;
