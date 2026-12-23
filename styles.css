@@ -396,7 +396,7 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .head-brief > .case-label { margin-bottom: 4.5rem; }
 .head-intro, .head-body { width: 100%; max-width: none; margin: 0; font: 400 1.25rem/1.4 Karla, sans-serif; }
 .head-market { display: grid; gap: 3.25rem; margin-top: 5.5rem; }
-.head-market h2 { margin: 0 0 1.25rem; color: #101010; font: 500 1.5rem/1.2 Montserrat, sans-serif; text-transform: uppercase; }
+.head-market :is(h2, h4) { margin: 0 0 1.25rem; color: #101010; font: 500 1.5rem/1.2 Montserrat, sans-serif; text-transform: uppercase; }
 .head-market p { margin: 0; font: 400 1.25rem/1.4 Karla, sans-serif; }
 .head-strengths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
 .head-strengths article { display: grid; min-height: 14.7rem; place-items: center; padding: 2rem; border-radius: .95rem; background: #cbe1f3; text-align: center; font: 400 1.25rem/1.25 Karla, sans-serif; }
@@ -1091,11 +1091,12 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   max-width: 39.25rem;
   margin: 1.75rem 0 0;
   padding: 1rem 1.6rem .9rem;
-  border: 3px solid #2376bc;
+  border: 0;
+  border-top: var(--replay-card-stroke) solid #2376bc;
   background: #cbe1f3;
   scroll-margin-top: 6rem;
 }
-.head-price-comparison h3 {
+.head-price-comparison :is(h3, h5) {
   margin: 0 0 .5rem;
   color: #2376bc;
   font: 700 1.25rem/1.6 Karla, sans-serif;
@@ -1153,6 +1154,7 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   letter-spacing: -.035em;
 }
 .head-padel :is(h2, h3, h4):not(.case-label),
+.head-padel .head-price-comparison h5,
 .head-padel .research-audience-cards article > p,
 .head-padel .research-method-card > p {
   font: 600 var(--replay-subtitle-size)/1.2 var(--replay-heading-font);
@@ -1218,6 +1220,8 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   margin-top: var(--replay-content-gap);
   gap: var(--replay-content-gap);
 }
+.head-padel .head-brief > .head-brief-strengths { margin-top: 0; }
+.head-padel .head-brief > .head-intro { margin-top: var(--replay-content-gap); }
 .head-padel .head-wide-image {
   margin-top: var(--replay-content-gap);
 }
