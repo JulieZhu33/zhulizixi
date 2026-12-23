@@ -1351,7 +1351,7 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 @media (max-width: 950px) {
   #projects .project-grid { grid-template-columns: 1fr; }
 }
-@media (hover: none), (pointer: coarse), (max-width: 700px) {
+@media (hover: none), (pointer: coarse) {
   #projects .project-card__caption { display: none; }
   #projects .project-card__reveal {
     position: static;
