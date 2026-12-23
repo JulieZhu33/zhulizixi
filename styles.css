@@ -1132,3 +1132,59 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   .head-price-comparison { padding: 1rem; }
   .head-price-comparison table { min-width: 32rem; font-size: 1.125rem; }
 }
+
+
+/* REPLAY — shared typography hierarchy; only this case study uses Barlow Semi Condensed. */
+.head-padel {
+  --replay-heading-font: 'Barlow Semi Condensed', Karla, Arial, sans-serif;
+  --replay-title-size: 2.5rem;
+  --replay-subtitle-size: 1.5rem;
+}
+.head-padel .case-label {
+  font: 700 var(--replay-title-size)/1.1 var(--replay-heading-font);
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.head-padel .head-hero h1 {
+  font-family: var(--replay-heading-font);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -.035em;
+}
+.head-padel :is(h2, h3, h4):not(.case-label),
+.head-padel .research-audience-cards article > p,
+.head-padel .research-method-card > p {
+  font: 600 var(--replay-subtitle-size)/1.2 var(--replay-heading-font);
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+/* Preserve the EAST cards' original oversized decorative initials. */
+.head-padel .head-east-card {
+  grid-template-columns: minmax(7rem, 21%) 24% minmax(0, 1fr);
+}
+.head-padel .head-east-heading span {
+  font-family: Karla, Arial, sans-serif;
+  font-weight: 600;
+  font-size: clamp(4.8rem, 6vw, 6rem);
+  letter-spacing: normal;
+}
+.head-padel .head-east-label { font-weight: 500; }
+.head-padel .head-market-bar > span:first-child {
+  font-family: Karla, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 1.25rem;
+}
+.head-padel .head-price-comparison :is(thead th, tbody th) { font-weight: 500; }
+@media (max-width: 1100px) {
+  .head-padel .head-east-heading span { font-size: 5.4rem; }
+}
+@media (max-width: 700px) {
+  .head-padel { --replay-title-size: clamp(2rem, 7vw, 2.5rem); }
+  .head-padel .head-market-bar > span:first-child { font-size: 1.125rem; }
+}
+@media (max-width: 520px) {
+  .head-padel .head-east-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .head-padel .head-east-heading span { font-size: 4.8rem; }
+}
