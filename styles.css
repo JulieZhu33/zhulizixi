@@ -1237,10 +1237,11 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 .head-padel .head-persona-card h2 { margin-bottom: 2rem; }
 
 .head-padel .research-method-card > p { color: #2376bc; }
-/* Preserve the infographic shapes; apply the blue outline to the actual cards. */
+/* Preserve infographic shapes; accent actual cards only along their top edge. */
 .head-padel :is(.head-strengths article, .head-persona-card, .research-audience-cards article, .research-method-card, .research-objectives-grid article, .head-east-card) {
   border-radius: 0;
-  border: var(--replay-card-stroke) solid #2376bc;
+  border: 0;
+  border-top: var(--replay-card-stroke) solid #2376bc;
 }
 .head-padel .research-audience-cards article::before { content: none; }
 @media (max-width: 700px) {
