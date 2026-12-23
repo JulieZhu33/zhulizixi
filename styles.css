@@ -1191,3 +1191,63 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 @media (max-width: 360px) {
   .head-padel .head-east-card { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* REPLAY — a shared vertical rhythm, square-corner card system, and EAST text placement. */
+.head-padel {
+  --replay-section-gap: 5rem;
+  --replay-heading-gap: 2.5rem;
+  --replay-content-gap: 2.5rem;
+  --replay-card-stroke: 3pt;
+  padding-bottom: var(--replay-section-gap);
+}
+.head-padel > .case-section {
+  padding-block: 0;
+}
+.head-padel > .case-section + .case-section {
+  margin-top: var(--replay-section-gap);
+}
+.head-padel > .head-hero {
+  padding-block-start: clamp(2.5rem, 5.5vw, 5rem);
+  min-height: 0;
+}
+.head-padel > .case-section > .case-label {
+  margin-bottom: var(--replay-heading-gap);
+}
+.head-padel .head-market {
+  margin-top: var(--replay-content-gap);
+  gap: var(--replay-content-gap);
+}
+.head-padel .head-wide-image {
+  margin-top: var(--replay-content-gap);
+}
+.head-padel .head-touchpoints > .head-touchpoints-image {
+  margin-top: 0;
+}
+.head-padel .head-touchpoints > .head-east-intro {
+  margin-top: var(--replay-content-gap);
+}
+.head-padel .head-east-grid {
+  margin-top: 1rem;
+}
+.head-padel .head-insights {
+  margin-top: var(--replay-content-gap);
+}
+.head-padel .head-insights > h3 { margin-bottom: 1.5rem; }
+.head-padel .head-persona-card h2 { margin-bottom: 2rem; }
+
+.head-padel .research-method-card > p { color: #2376bc; }
+/* Preserve the infographic shapes; apply the blue outline to the actual cards. */
+.head-padel :is(.head-strengths article, .head-persona-card, .research-audience-cards article, .research-method-card, .research-objectives-grid article, .head-east-card) {
+  border-radius: 0;
+  border: var(--replay-card-stroke) solid #2376bc;
+}
+.head-padel .research-audience-cards article::before { content: none; }
+@media (max-width: 700px) {
+  .head-padel {
+    --replay-section-gap: 3.5rem;
+    --replay-heading-gap: 1.75rem;
+    --replay-content-gap: 1.75rem;
+  }
+  .head-padel .head-persona-card h2 { margin-bottom: 1.5rem; }
+}
