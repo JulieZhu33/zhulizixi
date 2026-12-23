@@ -85,6 +85,7 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 
 if (!prefersReducedMotion) {
   const checkout = document.querySelector('.mycheckout');
+  const replay = document.querySelector('.replay-page .head-padel');
   const revealTargets = checkout
     ? document.querySelectorAll(`
         .case-hero, .case-brief-refined > :not(.co-benefit-grid), .co-benefit-card,
@@ -93,6 +94,15 @@ if (!prefersReducedMotion) {
         .process-step > :not(.research-grid, .insight-cards, .testing-grid, .testing-results),
         .research-grid > *, .insight-card, .testing-grid > *,
         .testing-results > h2, .result-card, .site-footer
+      `)
+    : replay
+    ? document.querySelectorAll(`
+        .head-padel .case-label, .head-hero__copy > *, .head-padel .case-image,
+        .head-intro, .head-market > div > :not(.head-strengths), .head-strengths > article,
+        .head-solution > .head-body, .head-east-intro, .head-east-card,
+        .head-persona-card, .head-market-research-copy, .head-market-stat-card,
+        .research-audience-cards > article, .research-methods-grid > article, .research-objectives-grid > article,
+        .head-finding-card, .head-insights > h3, .head-insight-card, .site-footer
       `)
     : document.querySelectorAll('main > section:not(.case-process, .packback-solution, .packback-process), .packback-solution > *, .packback-process > :not(.packback-user-research), .packback-user-research > *, .site-footer');
 
@@ -110,11 +120,11 @@ if (!prefersReducedMotion) {
           }
         });
       },
-      { threshold: checkout ? 0 : 0.12, rootMargin: '0px 0px -5% 0px' }
+      { threshold: (checkout || replay) ? 0 : 0.12, rootMargin: '0px 0px -5% 0px' }
     );
 
     revealTargets.forEach((target) => {
-      const fade = checkout && !target.matches('.case-feedback > .image-row');
+      const fade = replay || (checkout && !target.matches('.case-feedback > .image-row'));
       target.setAttribute(fade ? 'data-fade' : 'data-reveal', '');
       revealObserver.observe(target);
     });
