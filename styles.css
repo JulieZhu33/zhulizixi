@@ -646,3 +646,157 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   }
   .head-east-card ul { grid-column: 1 / -1; }
 }
+
+/* REPLAY Process — horizontal market research, inspired by the PackBack Problem layout. */
+.head-process { padding: 5.1rem 0 0; }
+.head-process > .case-label {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0 max(5.7vw, 1.25rem) 4.5rem;
+}
+.head-process > .case-label::after {
+  content: "";
+  width: min(16vw, 14rem);
+  height: .3rem;
+  border-radius: 999px;
+  background: #2376bc;
+}
+.head-market-band {
+  padding: clamp(3rem, 5.3vw, 5rem) max(5.7vw, 1.25rem) clamp(3.5rem, 7vw, 6.5rem);
+  background: #2376bc;
+  color: #fff;
+}
+.head-market-research-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) minmax(0, 59%);
+  justify-content: space-between;
+  align-items: center;
+}
+.head-market-research-copy h3 {
+  margin: 0 0 1.5rem;
+  font: 500 1.5rem/1.2 Montserrat, sans-serif;
+}
+.head-market-band p {
+  margin: 0;
+  font: 400 clamp(1rem, 1.25vw, 1.25rem)/1.4 Karla, Arial, sans-serif;
+}
+.head-market-bars {
+  display: grid;
+  gap: .95rem;
+  margin-top: 2rem;
+}
+.head-market-bar {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 1.65fr) 2.75rem;
+  align-items: center;
+  column-gap: .85rem;
+  font: 400 clamp(1rem, 1.25vw, 1.25rem)/1.2 Karla, Arial, sans-serif;
+}
+.head-market-bar-track {
+  display: block;
+  height: 1rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 16%);
+}
+.head-market-bar-track > span {
+  display: block;
+  width: var(--share);
+  height: 100%;
+  background: linear-gradient(90deg, #fff, #cbe1f3);
+  border-radius: inherit;
+}
+.head-market-bar strong {
+  font-weight: 600;
+  text-align: right;
+}
+.head-market-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+.head-market-stat-card {
+  min-width: 0;
+  padding: clamp(1.25rem, 2vw, 2rem);
+  border-radius: 1rem;
+}
+.head-market-population {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  background: #cbe1f3;
+  color: #333;
+}
+.head-market-population > div + div { border-left: 1px solid rgb(35 118 188 / 25%); padding-left: clamp(1.5rem, 3vw, 3rem); }
+.head-market-figure {
+  display: block;
+  margin: 0 0 .45rem;
+  font: 800 clamp(2.5rem, 3vw, 3rem)/1 Karla, Arial, sans-serif;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+}
+.head-market-figure small {
+  font: inherit;
+  font-size: .667em;
+  letter-spacing: -.02em;
+}
+.head-market-population .head-market-figure, .head-market-purchase .head-market-figure { color: #2376bc; }
+.head-market-age {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: #fff;
+  background: #1e659e;
+  border: 1px solid rgb(255 255 255 / 26%);
+}
+.head-market-age-graphic {
+  position: relative;
+  width: 8.5rem;
+  height: 6.9rem;
+  display: flex;
+  align-items: center;
+}
+.head-market-age-graphic .head-market-figure { position: relative; z-index: 1; margin: 0; }
+/* Live percentage chart: its arc is generated from the displayed research value. */
+.head-market-age-arc {
+  position: absolute;
+  right: 0;
+  width: 6.875rem;
+  height: 6.875rem;
+  border-radius: 50%;
+  background: conic-gradient(#fff 0 var(--share), transparent var(--share) 100%);
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - 22px), black calc(100% - 21px));
+}
+.head-market-purchase {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  background: #f4f3f0;
+  color: #333;
+}
+.head-market-purchase > div + div {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(35 118 188 / 25%);
+}
+@media (max-width: 1100px) {
+  .head-market-research-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .head-market-research-copy { max-width: 46rem; }
+}
+@media (max-width: 700px) {
+  .head-process { padding-top: 4.5rem; }
+  .head-process > .case-label { margin-bottom: 2.5rem; }
+  .head-process > .case-label::after { width: 3.5rem; }
+  .head-market-research-layout { gap: 2rem; }
+  .head-market-stats { grid-template-columns: minmax(0, 1fr); }
+  .head-market-stat-card { padding: 1.5rem; }
+  .head-market-population { gap: 1rem; }
+  .head-market-population > div + div { padding-left: 1rem; }
+  .head-market-bar { grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 1.5fr) 2.5rem; gap: .5rem; }
+}
+@media (max-width: 360px) {
+  .head-market-population { grid-template-columns: minmax(0, 1fr); }
+  .head-market-population > div + div { border-left: 0; border-top: 1px solid rgb(35 118 188 / 25%); padding: 1rem 0 0; }
+}
