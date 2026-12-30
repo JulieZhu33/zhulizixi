@@ -9,7 +9,7 @@ a { color: inherit; }
 .monogram { font: 700 4rem/1 Montserrat, sans-serif; text-decoration: none; letter-spacing: -.1em; }
 nav { display: flex; gap: 1.5rem; padding-top: .55rem; text-transform: uppercase; font-size: .75rem; letter-spacing: .08em; }
 nav a { text-underline-offset: .35rem; }
-.section { border: 1px solid #171717; border-top: 0; min-height: 51.25rem; padding: 8.5rem 7.45rem 5rem; position: relative; }
+.section { border: 0; min-height: 51.25rem; padding: 8.5rem 7.45rem 5rem; position: relative; }
 .eyebrow, .section-label, .section-index { margin: 0; font: 400 2.5rem/1.1 Montserrat, sans-serif; letter-spacing: -.04em; }
 h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacing: -.08em; margin: 1rem 0 2rem; }
 .intro-copy { max-width: 32rem; margin: 6rem 0 0 auto; font-size: 1.25rem; line-height: 1.35; }
