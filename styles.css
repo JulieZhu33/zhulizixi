@@ -1241,9 +1241,15 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
 /* Homepage project previews: untouched cover art, transparent title and full white hover. */
 .intro > .section-label,
 #projects .section-heading > .section-label {
-  font-family: "Space Grotesk", Karla, sans-serif;
-  font-weight: 500;
+  font-family: Montserrat, Arial, sans-serif;
+  font-weight: 600;
   letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+.home-page .site-header nav a {
+  font-family: Montserrat, Arial, sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 #projects .project-card--preview {
   position: relative;
