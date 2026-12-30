@@ -1403,3 +1403,16 @@ h1 { font: 700 clamp(5rem, 11vw, 10rem)/.9 Montserrat, sans-serif; letter-spacin
   #projects .project-card--preview:hover,
   #projects .project-card--preview:focus-visible { transform: none; }
 }
+
+/* Let the homepage sections flow into one another without perimeter rules. */
+#top > .intro.section,
+#top > .projects.section {
+  border: 0;
+}
+#top + .site-footer {
+  border: 0;
+  background: transparent;
+}
+@media (min-width: 701px) {
+  #top + .site-footer { padding-inline: 7.45rem; }
+}
